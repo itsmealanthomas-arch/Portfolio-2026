@@ -66,3 +66,9 @@ body.bio-open { overflow: hidden; }
 /* soft fade under the Close link so content never collides with it while scrolling */
 .bio::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 84px; z-index: 1; pointer-events: none;
   background: linear-gradient(#0E0E0E 35%, rgba(14,14,14,0)); }
+
+/* Phones: the inner About page shown directly under the About Me heading */
+.bio-inline { width: 100%; text-align: left; color: #FCF4EA; font-family: "Geist", system-ui, sans-serif; }
+.bio-inline .bio__eyebrow { display: none; }
+.bio-inline .bio__name { margin-top: 0; }
+.bio-inline .bio__row:last-child { padding-bottom: 0; }

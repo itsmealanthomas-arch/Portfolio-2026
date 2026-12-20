@@ -5,6 +5,17 @@
   const sheet = panel.querySelector(".bio__sheet");
   let lastFocus = null;
 
+  // Phones: no "Know more" step. The inner page sits right under the About Me heading
+  // (a copy of the panel, so there is only one place to edit; the block is hidden on larger screens).
+  const inlineHost = document.getElementById("aboutMobileStatic");
+  if (inlineHost) {
+    const inline = document.createElement("div");
+    inline.className = "bio-inline";
+    [...sheet.children].forEach((n) => inline.appendChild(n.cloneNode(true)));
+    inline.querySelectorAll("[id]").forEach((n) => n.removeAttribute("id"));
+    inlineHost.replaceChildren(inline);
+  }
+
   function open(e) {
     if (e) e.preventDefault();
     lastFocus = document.activeElement;

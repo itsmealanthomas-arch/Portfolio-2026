@@ -906,30 +906,6 @@ body.about-visible .progress-dots {
   /* keep the About heading clear of the menu bar */
   #about-section { padding-top: 112px; }
 }
-
-/* ═══ Phone About Me: ordinary paragraph and button ═══ */
-.about-mobile-text {
-  margin: 0;
-  max-width: 300px;
-  font-family: 'Geist', system-ui, sans-serif;
-  font-size: 18px;
-  font-weight: 400;
-  line-height: 1.6;
-  color: var(--cream);
-  text-align: center;
-}
-.about-mobile-static .about-mobile-btn {
-  min-height: 46px;
-  padding: 0 24px;
-  gap: 8px;
-  border-radius: 999px;
-  background: var(--orange);
-  color: #fff;
-  font-size: 15px;
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: 0;
-}
 @media (max-width: 600px) {
   body #about-section { padding-top: 116px !important; padding-bottom: 88px !important; }
 }
