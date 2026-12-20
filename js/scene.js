@@ -19,7 +19,7 @@ import * as THREE from "three";
 const ITEMS = [
   { video: ".hero__video", alignY: 0, title: "Alan Thomas", cat: "UI/UX & Graphic Designer" },
   { src: "assets/images/tri-town-roofing.jpg",   title: "Florida Roofing Website Redesign", cat: "Brand & Web Design" },
-  { src: "assets/images/realtor-platform.jpg",   title: "Realtor Website Design", cat: "UI/UX Design" },
+  { src: "assets/images/realtor-platform.jpg?v=2",   title: "Realtor Website Design", cat: "UI/UX Design" },
   { src: "assets/images/luxury-real-estate.jpg?v=2", title: "Luxury Real Estate Website Design", cat: "UI/UX Design" },
   { src: "assets/images/graphic-design.jpg",     title: "Graphic Design Projects", cat: "Visual Identity" },
   { src: "assets/images/brand-identity.jpg",     title: "Logo Design & Brand Identity", cat: "Branding" },
