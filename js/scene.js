@@ -555,8 +555,9 @@ function frame() {
   const fx = eh;
   const mobile = W < 768;
   const tablet = !mobile && W <= 1024 && H > 500;   // tablets: bigger cards, still clear of the nav and the caption
-  const cardW = mobile ? W * 0.86 : tablet ? Math.min(W * 0.78, H * 0.56 * CARD_ASPECT) : Math.min(W * 0.57, H * 0.64 * CARD_ASPECT);
-  const cardH = cardW / CARD_ASPECT;
+  const phone = W <= 600;   /* phones: a wider, taller card (the artwork is cropped a little at the sides) */
+  const cardW = mobile ? W * (phone ? 0.92 : 0.86) : tablet ? Math.min(W * 0.78, H * 0.56 * CARD_ASPECT) : Math.min(W * 0.57, H * 0.64 * CARD_ASPECT);
+  const cardH = cardW / (phone ? 1.3 : CARD_ASPECT);
   _cardRect = { x0: W / 2 - cardW / 2, x1: W / 2 + cardW / 2, y0: H / 2 - cardH / 2, y1: H / 2 + cardH / 2 };
   const R = H * (tablet ? 1.16 : 1.0);   // tablets: more space between cards so the next one stays off the caption
   const A = 0.66;                      // radians between screens on the cylinder
