@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Logo Design &amp; Brand Identity | Alan Thomas</title>
+  <meta name="description" content="Logo and brand identity design for VEDARC, an architecture and construction company.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Logo Design &amp; Brand Identity | Alan Thomas">
+  <meta property="og:description" content="Logo and brand identity design for VEDARC, an architecture and construction company.">
+  <meta property="og:image" content="../assets/images/brand-identity.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+
+/* ═══════════════════════════════════════════════
+   DESIGN TOKENS — yeqq-inspired palette
+═══════════════════════════════════════════════ */
+:root {
+  --bg:        #f8f8f8;
+  --surface:   #fefefe;
+  --ink:       #111111;
+  --ink-muted: #656565;
+  --ink-faint: #989898;
+  --border:    #e8e8e8;
+  --border-md: #dcdcdc;
+
+  --accent:    #FF5500;   /* portfolio orange */
+  --accent-lt: #fff3ee;
+
+  --font: 'Outfit', system-ui, sans-serif;
+  --ease: cubic-bezier(.76, 0, .24, 1);
+
+  --fs-xs:  .8125rem;    /* 13px */
+  --fs-sm:  .9375rem;    /* 15px */
+  --fs-base: 1rem;       /* 16px */
+  --fs-md:  1.125rem;    /* 18px */
+  --fs-lg:  1.4rem;
+  --fs-xl:  clamp(2rem, 4vw, 3.5rem);
+  --fs-2xl: clamp(2.5rem, 6vw, 5rem);
+
+  --radius: 6px;
+  --pad-x:  clamp(1.5rem, 8vw, 9rem);
+}
+
+/* ═══════════════════════════════════════════════
+   RESET & BASE
+═══════════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font);
+  font-size: var(--fs-base);
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+p { font-weight: 300; line-height: 1.65; color: var(--ink); }
+
+/* ═══════════════════════════════════════════════
+   NAV
+═══════════════════════════════════════════════ */
+.site-nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem var(--pad-x);
+  background: rgba(248,248,248,0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo {
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  opacity: 0.85;
+}
+.nav-logo span { color: var(--accent); }
+.nav-back {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  font-size: var(--fs-xs);
+  font-weight: 300;
+  color: var(--ink-muted);
+  padding: 0.4em 0.75em;
+  border-radius: var(--radius);
+  transition: background 0.2s var(--ease), color 0.2s var(--ease);
+}
+.nav-back:hover {
+  background: var(--border);
+  color: var(--ink);
+}
+
+/* ═══════════════════════════════════════════════
+   PAGE WRAPPER
+═══════════════════════════════════════════════ */
+.page {
+  padding-top: 5rem; /* nav height */
+}
+
+/* ═══════════════════════════════════════════════
+   SECTION UTILITY
+═══════════════════════════════════════════════ */
+.section {
+  padding: clamp(5rem, 12vh, 9rem) var(--pad-x);
+}
+.section--white {
+  background: var(--surface);
+}
+.section--tinted {
+  background: var(--bg);
+}
+.section--accent {
+  background: var(--accent-lt);
+}
+
+/* ═══════════════════════════════════════════════
+   EYEBROW / LABEL
+═══════════════════════════════════════════════ */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  font-size: var(--fs-xs);
+  font-weight: 300;
+  color: var(--ink-muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+}
+.eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 1.4em;
+  height: 1px;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+
+/* ═══════════════════════════════════════════════
+   HERO SECTION
+═══════════════════════════════════════════════ */
+.hero {
+  padding: clamp(7rem, 16vh, 12rem) var(--pad-x) clamp(5rem, 10vh, 8rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  background: var(--surface);
+}
+.hero-title {
+  font-size: var(--fs-2xl);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+  max-width: 14ch;
+}
+.hero-title em {
+  font-style: normal;
+  color: var(--accent);
+}
+.hero-desc {
+  font-size: var(--fs-md);
+  font-weight: 300;
+  line-height: 1.6;
+  color: var(--ink-muted);
+  max-width: 52ch;
+}
+
+/* meta grid */
+.meta-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.5rem 4rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+}
+.meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4em;
+}
+.meta-label {
+  font-size: var(--fs-xs);
+  font-weight: 300;
+  color: var(--ink-faint);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.meta-value {
+  font-size: var(--fs-sm);
+  font-weight: 400;
+  color: var(--ink);
+}
+
+/* ═══════════════════════════════════════════════
+   TWO-COL CASE STUDY ITEM (yeqq pattern)
+═══════════════════════════════════════════════ */
+.cs-list {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(3rem, 7vh, 5.5rem);
+}
+.cs-item {
+  display: grid;
+  grid-template-columns: minmax(6em, 14vw) minmax(0, 46em);
+  gap: 2vw 4vw;
+  align-items: start;
+}
+.cs-label {
+  font-size: var(--fs-xs);
+  font-weight: 300;
+  color: var(--ink-faint);
+  padding-top: 0.2em;
+  letter-spacing: 0.04em;
+}
+.cs-body { }
+.cs-heading {
+  font-size: var(--fs-lg);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin-bottom: 1rem;
+}
+.cs-text {
+  font-size: var(--fs-sm);
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--ink-muted);
+  max-width: 52ch;
+}
+.cs-text + .cs-text { margin-top: 0.9em; }
+
+/* ═══════════════════════════════════════════════
+   FULL-WIDTH IMAGE (original design showcase)
+═══════════════════════════════════════════════ */
+.img-full {
+  width: 100%;
+  display: block;
+}
+/* Tall screenshot container — cap height so user scrolls page not image */
+.screenshot-wrap {
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+.screenshot-wrap img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* single narrow screenshot */
+.screenshot-narrow {
+  max-width: 540px;
+  margin: 0 auto;
+}
+
+/* ═══════════════════════════════════════════════
+   BEFORE SECTION — single image, labelled
+═══════════════════════════════════════════════ */
+.before-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+.before-label-block {
+  position: sticky;
+  top: 7rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+.before-label-block h2 {
+  font-size: var(--fs-xl);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.before-label-block p {
+  font-size: var(--fs-sm);
+  color: var(--ink-muted);
+}
+.before-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  font-size: var(--fs-xs);
+  font-weight: 400;
+  color: var(--ink-muted);
+  background: var(--border);
+  padding: 0.3em 0.7em;
+  border-radius: 2em;
+}
+.before-observations {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.obs-item {
+  display: flex;
+  gap: 0.6em;
+  font-size: var(--fs-xs);
+  font-weight: 300;
+  color: var(--ink-muted);
+  line-height: 1.5;
+}
+.obs-item::before {
+  content: '—';
+  flex-shrink: 0;
+  color: var(--ink-faint);
+}
+
+/* ═══════════════════════════════════════════════
+   COMPARISON SLIDER
+═══════════════════════════════════════════════ */
+.slider-section {
+  background: var(--ink);
+  padding: clamp(4rem, 10vh, 7rem) var(--pad-x);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.5rem;
+}
+.slider-header {
+  text-align: center;
+}
+.slider-header .eyebrow {
+  color: rgba(255,255,255,0.45);
+}
+.slider-header .eyebrow::before {
+  background: var(--accent);
+}
+.slider-header h2 {
+  font-size: var(--fs-xl);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: #fff;
+  margin-top: 0.5rem;
+}
+.slider-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 580px;
+  aspect-ratio: 1440 / 6759;
+  overflow: hidden;
+  cursor: ew-resize;
+  user-select: none;
+  border-radius: var(--radius);
+  box-shadow: 0 32px 80px rgba(0,0,0,0.5);
+}
+.slider-img {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+.slider-after { z-index: 1; }
+.slider-before {
+  z-index: 2;
+  clip-path: inset(0 50% 0 0);
+}
+.slider-divider {
+  position: absolute;
+  top: 0; bottom: 0;
+  left: 50%;
+  width: 2px;
+  background: #fff;
+  z-index: 10;
+  transform: translateX(-50%);
+}
+.slider-handle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 48px;
+  height: 48px;
+  background: #fff;
+  border-radius: 50%;
+  z-index: 11;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  cursor: ew-resize;
+}
+.slider-handle svg {
+  width: 20px;
+  height: 20px;
+  color: var(--ink);
+}
+.slider-label {
+  position: absolute;
+  bottom: 1.25rem;
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  z-index: 12;
+  padding: 0.3em 0.75em;
+  border-radius: 2em;
+  pointer-events: none;
+}
+.label-before {
+  left: 1rem;
+  background: rgba(0,0,0,0.7);
+  color: #fff;
+}
+.label-after {
+  right: 1rem;
+  background: rgba(255,255,255,0.9);
+  color: var(--ink);
+}
+.slider-hint {
+  font-size: var(--fs-xs);
+  font-weight: 300;
+  color: rgba(255,255,255,0.4);
+  letter-spacing: 0.04em;
+}
+
+/* ═══════════════════════════════════════════════
+   WHAT CHANGED — comparison table
+═══════════════════════════════════════════════ */
+.compare-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.compare-row {
+  display: grid;
+  grid-template-columns: minmax(7em, 15vw) 1fr 1fr;
+  gap: 0;
+  border-bottom: 1px solid var(--border);
+  padding: 1.75rem 0;
+}
+.compare-row:first-child {
+  border-top: 1px solid var(--border);
+}
+.compare-category {
+  font-size: var(--fs-xs);
+  font-weight: 400;
+  color: var(--ink-faint);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding-right: 1.5rem;
+  padding-top: 0.1em;
+}
+.compare-cell {
+  font-size: var(--fs-sm);
+  font-weight: 300;
+  line-height: 1.6;
+  color: var(--ink-muted);
+  padding: 0 1.5rem 0 0;
+}
+.compare-cell.after-cell {
+  color: var(--ink);
+  font-weight: 400;
+}
+.compare-header {
+  display: grid;
+  grid-template-columns: minmax(7em, 15vw) 1fr 1fr;
+  gap: 0;
+  padding: 0 0 1rem;
+  margin-bottom: 0;
+}
+.compare-header-label {
+  font-size: var(--fs-xs);
+  font-weight: 300;
+  color: var(--ink-faint);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.compare-header-label.accent { color: var(--accent); }
+
+/* ═══════════════════════════════════════════════
+   AFTER SHOWCASE
+═══════════════════════════════════════════════ */
+.showcase-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  align-items: center;
+}
+.showcase-img-wrap {
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+}
+.showcase-img-wrap img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ═══════════════════════════════════════════════
+   PROJECT NAVIGATION
+═══════════════════════════════════════════════ */
+.proj-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2.5rem var(--pad-x);
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+.proj-nav-link {
+  font-size: var(--fs-xs);
+  font-weight: 300;
+  color: var(--ink-muted);
+  padding: 0.4em 0.75em;
+  border-radius: var(--radius);
+  transition: background 0.2s var(--ease), color 0.2s var(--ease);
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+}
+.proj-nav-link:hover {
+  background: var(--border);
+  color: var(--ink);
+}
+.proj-nav-center {
+  font-size: var(--fs-xs);
+  font-weight: 300;
+  color: var(--ink-faint);
+  letter-spacing: 0.04em;
+}
+
+/* ═══════════════════════════════════════════════
+   DIVIDER
+═══════════════════════════════════════════════ */
+.divider {
+  width: 100%;
+  height: 1px;
+  background: var(--border);
+  margin: 0;
+}
+
+/* ═══════════════════════════════════════════════
+   IMPROVEMENTS GRID
+═══════════════════════════════════════════════ */
+.improvements-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-top: 2.5rem;
+}
+.improvement-card {
+  background: var(--surface);
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.improvement-card h3 {
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+.improvement-card p {
+  font-size: var(--fs-xs);
+  font-weight: 300;
+  color: var(--ink-muted);
+  line-height: 1.6;
+}
+.improvement-num {
+  font-size: var(--fs-xs);
+  font-weight: 300;
+  color: var(--accent);
+  margin-bottom: 0.25rem;
+}
+
+/* ═══════════════════════════════════════════════
+   INTRO PARAGRAPH BLOCK
+═══════════════════════════════════════════════ */
+.intro-block {
+  max-width: 60ch;
+}
+.intro-block p {
+  font-size: var(--fs-md);
+  font-weight: 300;
+  line-height: 1.65;
+  color: var(--ink-muted);
+}
+
+/* ═══════════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════════ */
+@media (max-width: 1024px) {
+  .before-layout {
+    grid-template-columns: 1fr;
+  }
+  .before-label-block {
+    position: static;
+  }
+  .compare-row, .compare-header {
+    grid-template-columns: minmax(6em, 20vw) 1fr 1fr;
+  }
+}
+@media (max-width: 768px) {
+  :root {
+    --pad-x: 1.5rem;
+  }
+  .cs-item {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+  .cs-label {
+    font-size: 0.7rem;
+    color: var(--accent);
+  }
+  .compare-row, .compare-header {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+  .compare-category {
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .improvements-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .meta-grid {
+    gap: 1.75rem 2.5rem;
+  }
+}
+@media (max-width: 480px) {
+  .improvements-grid {
+    grid-template-columns: 1fr;
+  }
+  .hero-title {
+    letter-spacing: -0.03em;
+  }
+  .slider-wrap {
+    max-width: 100%;
+  }
+}
+
+/* ════════════════════════════════════════
+   SECTIONED SCREENSHOT STYLES
+   ════════════════════════════════════════ */
+.showcase-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.25), 0 4px 12px rgba(0,0,0,0.15);
+}
+.showcase-section-fig {
+  margin: 0;
+  position: relative;
+  display: block;
+}
+.showcase-section-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: none;
+}
+.showcase-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(17,17,17,0.72);
+  backdrop-filter: blur(4px);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.4rem 0.8rem;
+  margin: 0;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.showcase-section-fig:hover .showcase-caption {
+  opacity: 1;
+}
+
+/* Before screenshot sections */
+.screenshot-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.18);
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.before-section-fig {
+  margin: 0;
+  position: relative;
+  display: block;
+}
+.before-section-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.before-section-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(0,0,0,0.65);
+  color: rgba(255,255,255,0.9);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 0.35rem 0.75rem;
+  margin: 0;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.before-section-fig:hover .before-section-caption {
+  opacity: 1;
+}
+
+/* ═══ DESIGN SYSTEM (colour · type · site map) ═══ */
+.ds-head { display:flex; flex-direction:column; gap:1rem; margin-bottom:3rem; }
+.ds-head h2 { font-size: var(--fs-xl); font-weight:600; letter-spacing:-0.03em; line-height:1; }
+.ds-head p { color:var(--ink-muted); max-width:56ch; font-size:var(--fs-sm); }
+.swatches { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1px; background:var(--border); border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; }
+.swatch { background:var(--surface); display:flex; flex-direction:column; }
+@media (min-width:900px){ .swatches{grid-template-columns:repeat(4,1fr);} .swatch:last-child{grid-column:span 3;} }
+.swatch-chip { height:160px; position:relative; }
+.swatch-chip.is-grad { background:linear-gradient(180deg,#D1E3E7 0%,#2074FB 55%,#134290 100%); }
+.swatch-info { padding:1.1rem 1.25rem 1.4rem; display:flex; flex-direction:column; gap:.3rem; }
+.swatch-name { font-size:var(--fs-sm); font-weight:500; }
+.swatch-hex { font-size:var(--fs-xs); font-weight:400; letter-spacing:.06em; color:var(--ink-muted); text-transform:uppercase; font-variant-numeric:tabular-nums; }
+.swatch-use { font-size:var(--fs-xs); font-weight:300; color:var(--ink-faint); line-height:1.5; }
+.ratio-row { display:flex; flex-wrap:wrap; gap:.75rem; margin-top:1.75rem; }
+.ratio { display:inline-flex; align-items:center; gap:.6em; font-size:var(--fs-xs); padding:.55em .9em; border-radius:2em; border:1px solid var(--border-md); }
+.ratio b { font-weight:600; padding:.15em .5em; border-radius:4px; }
+
+.type-grid { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:3rem 5vw; align-items:start; }
+.type-card { background:#181818; color:#fff; border-radius:var(--radius); padding:clamp(1.75rem,3vw,3rem); display:flex; flex-direction:column; gap:1.5rem; font-family:'Inter',system-ui,sans-serif; }
+.type-aa { font-size:clamp(6rem,12vw,10rem); font-weight:600; letter-spacing:-0.05em; line-height:.9; }
+.type-fam { font-size:var(--fs-lg); font-weight:500; letter-spacing:-0.02em; }
+.type-glyphs { font-size:var(--fs-sm); font-weight:300; opacity:.6; line-height:1.7; word-break:break-all; }
+.type-weights { display:flex; gap:1.25rem; flex-wrap:wrap; font-size:var(--fs-sm); }
+.type-weights span { opacity:.85; }
+.type-scale { display:flex; flex-direction:column; }
+.type-row { display:grid; grid-template-columns:7.5em 1fr; gap:1rem 2rem; align-items:baseline; padding:1.25rem 0; border-bottom:1px solid var(--border); font-family:'Inter',system-ui,sans-serif; }
+.type-row:first-child { border-top:1px solid var(--border); }
+.type-meta { font-family:var(--font); font-size:var(--fs-xs); font-weight:300; color:var(--ink-faint); line-height:1.5; }
+.type-meta b { display:block; color:var(--ink); font-weight:500; }
+
+.sm { display:flex; flex-direction:column; align-items:center; gap:0; }
+.sm-node { background:var(--surface); border:1px solid var(--border-md); border-radius:var(--radius); padding:.8rem 1.25rem; font-size:var(--fs-sm); font-weight:500; text-align:center; position:relative; }
+.sm-node small { display:block; font-size:var(--fs-xs); font-weight:300; color:var(--ink-muted); margin-top:.2em; }
+.sm-node.is-root { background:#181818; color:#fff; border-color:#181818; padding:1rem 2.25rem; }
+.sm-node.is-root small { color:rgba(255,255,255,.55); }
+.sm-node.is-cta { background:#2074FB; border-color:#2074FB; color:#fff; }
+.sm-node.is-cta small { color:rgba(255,255,255,.8); }
+.sm-line-v { width:1px; height:2rem; background:var(--border-md); }
+.sm-row { display:flex; flex-wrap:wrap; justify-content:center; gap:.75rem; position:relative; padding-top:2rem; }
+.sm-row::before { content:''; position:absolute; top:0; left:calc(var(--edge,6%)); right:calc(var(--edge,6%)); height:1px; background:var(--border-md); }
+.sm-row > .sm-col { position:relative; display:flex; flex-direction:column; align-items:center; }
+.sm-row > .sm-col::before { content:''; position:absolute; top:-2rem; height:2rem; width:1px; background:var(--border-md); }
+.sm-label { font-size:var(--fs-xs); font-weight:400; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-faint); margin:2rem 0 .9rem; }
+.sm-flow { display:flex; flex-wrap:wrap; gap:.6rem; justify-content:center; max-width:60rem; }
+.sm-flow .sm-node { padding:.7rem 1rem; }
+.sm-flow .sm-step { font-size:var(--fs-xs); color:var(--accent); display:block; margin-bottom:.15em; font-weight:400; }
+@media (max-width:900px){ .type-grid{grid-template-columns:1fr;} .type-row{grid-template-columns:1fr;} .sm-row::before,.sm-row>.sm-col::before{display:none;} .sm-row{padding-top:.75rem;} }
+/* ═══ GRAPHIC DESIGN PAGE ═══ */
+.gd-grid { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); gap:clamp(2rem,5vw,6rem); align-items:start; }
+.gd-grid.is-flip { grid-template-columns:minmax(0,6fr) minmax(0,5fr); }
+.gd-grid.is-flip .gd-copy { order:2; }
+.gd-copy { position:sticky; top:7rem; display:flex; flex-direction:column; gap:1.25rem; }
+.gd-copy h2 { font-size:var(--fs-xl); font-weight:600; letter-spacing:-0.03em; line-height:1.02; }
+.gd-copy p { font-size:var(--fs-sm); color:var(--ink-muted); font-weight:300; line-height:1.7; max-width:46ch; }
+.gd-tags { display:flex; flex-wrap:wrap; gap:.5rem; }
+.gd-tag { font-size:var(--fs-xs); padding:.3em .75em; border-radius:2em; background:var(--border); color:var(--ink-muted); }
+.gd-tag.is-ai { background:var(--accent-lt); color:var(--accent); }
+.gd-points { display:flex; flex-direction:column; gap:.6rem; margin-top:.5rem; }
+.gd-points .obs-item { color:var(--ink-muted); }
+.gd-shot { border-radius:var(--radius); overflow:hidden; border:1px solid var(--border); background:#fff; box-shadow:0 18px 50px rgba(0,0,0,.08); }
+.gd-shot img { width:100%; height:auto; }
+.gd-shot.is-narrow { max-width:520px; margin-inline:auto; }
+.gd-cap { font-size:var(--fs-xs); color:var(--ink-faint); margin-top:.9rem; letter-spacing:.02em; }
+
+/* animated mailer: frame player (no heavy GIF) */
+.anim-stage { background:#181818; border-radius:var(--radius); padding:clamp(1.5rem,4vw,3.5rem); display:flex; flex-direction:column; align-items:center; gap:1.25rem; }
+.anim-frame { width:min(100%,340px); border-radius:14px; overflow:hidden; background:#fff; box-shadow:0 30px 80px rgba(0,0,0,.5); aspect-ratio:600/1011; }
+.anim-frame canvas { width:100%; height:100%; display:block; }
+.anim-hint { font-size:var(--fs-xs); color:rgba(255,255,255,.45); letter-spacing:.04em; }
+.anim-btn { appearance:none; border:1px solid rgba(255,255,255,.25); background:transparent; color:#fff; font:inherit; font-size:var(--fs-xs); padding:.5em 1.1em; border-radius:2em; cursor:pointer; transition:background .2s; }
+.anim-btn:hover { background:rgba(255,255,255,.12); }
+.compare-pair { display:grid; grid-template-columns:1fr 1fr; gap:1.25rem; margin-top:2rem; }
+.compare-pair figure { margin:0; }
+.compare-pair .tag { display:inline-block; font-size:var(--fs-xs); margin-bottom:.6rem; padding:.25em .7em; border-radius:2em; background:var(--border); color:var(--ink-muted); }
+
+/* Outlook-style mail window */
+.mail { background:#fff; border:1px solid var(--border-md); border-radius:10px; overflow:hidden; box-shadow:0 30px 80px rgba(0,0,0,.12); font-family:'Segoe UI','Outfit',system-ui,sans-serif; color:#242424; }
+.mail-bar { display:flex; align-items:center; gap:.6rem; padding:.55rem .9rem; background:#0f6cbd; color:#fff; font-size:.8rem; }
+.mail-dots { display:flex; gap:.35rem; margin-right:.5rem; }
+.mail-dots i { width:10px; height:10px; border-radius:50%; background:rgba(255,255,255,.55); }
+.mail-search { flex:1; max-width:340px; background:rgba(255,255,255,.2); border-radius:4px; padding:.3rem .7rem; font-size:.78rem; }
+.mail-tools { display:flex; gap:1.1rem; padding:.55rem 1rem; border-bottom:1px solid #e6e6e6; font-size:.78rem; color:#444; flex-wrap:wrap; }
+.mail-tools b { font-weight:600; color:#0f6cbd; }
+.mail-body { display:grid; grid-template-columns:190px 280px minmax(0,1fr); min-height:640px; }
+.mail-folders { background:#f5f5f5; border-right:1px solid #e6e6e6; padding:.8rem .5rem; font-size:.82rem; display:flex; flex-direction:column; gap:.15rem; }
+.mail-folders div { padding:.45rem .7rem; border-radius:4px; display:flex; justify-content:space-between; }
+.mail-folders .on { background:#dbeafe; font-weight:600; }
+.mail-list { border-right:1px solid #e6e6e6; overflow:hidden; }
+.mail-item { padding:.8rem 1rem; border-bottom:1px solid #f0f0f0; font-size:.8rem; line-height:1.4; }
+.mail-item b { display:block; font-size:.84rem; }
+.mail-item span { color:#666; display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.mail-item.on { background:#eef5ff; border-left:3px solid #0f6cbd; padding-left:calc(1rem - 3px); }
+.mail-read { padding:1.1rem 1.4rem 1.6rem; background:#fff; min-width:0; }
+.mail-subject { font-size:1.15rem; font-weight:600; margin-bottom:.9rem; }
+.mail-from { display:flex; align-items:center; gap:.8rem; font-size:.8rem; margin-bottom:1.2rem; }
+.mail-av { width:36px; height:36px; border-radius:50%; background:#0f6cbd; color:#fff; display:grid; place-items:center; font-weight:600; font-size:.78rem; flex:none; }
+.mail-from small { color:#777; display:block; }
+.mail-msg { max-width:640px; margin-inline:auto; border:1px solid #ececec; }
+.mail-msg img { width:100%; display:block; }
+.mail-text { padding:1.4rem 1.6rem; font-size:.88rem; line-height:1.65; color:#333; }
+.mail-text p { color:#333; font-weight:400; margin-bottom:.8rem; }
+.mail-text .btn { display:inline-block; background:#0b3fa8; color:#fff; padding:.6em 1.3em; border-radius:4px; font-size:.82rem; margin-top:.3rem; }
+.mail-note { display:flex; gap:.6rem; flex-wrap:wrap; margin-top:1.25rem; }
+@media (max-width:1100px){ .mail-body{grid-template-columns:1fr;} .mail-folders,.mail-list{display:none;} }
+
+/* long mailer viewer */
+.mailer-view { max-height:760px; overflow:auto; border-radius:var(--radius); border:1px solid var(--border); background:#fff; box-shadow:0 18px 50px rgba(0,0,0,.08); }
+.mailer-view img { width:100%; height:auto; display:block; }
+.palette { display:flex; flex-wrap:wrap; gap:.6rem; margin-top:.5rem; }
+.palette span { display:inline-flex; align-items:center; gap:.5em; font-size:var(--fs-xs); color:var(--ink-muted); }
+.palette i { width:18px; height:18px; border-radius:50%; border:1px solid rgba(0,0,0,.12); display:inline-block; }
+@media (max-width:900px){ .gd-grid,.gd-grid.is-flip{grid-template-columns:1fr;} .gd-grid.is-flip .gd-copy{order:0;} .gd-copy{position:static;} .compare-pair{grid-template-columns:1fr;} }
+
+/* ═══ LOGO DESIGN PAGE ═══ */
+.ld-pattern { width:100%; aspect-ratio:1200/90; background:url(logo-design/img/logo-2.jpg) top center/100% auto no-repeat; border-radius:6px; }
+.ld-duo { display:grid; grid-template-columns:1fr 1fr; gap:1.25rem; }
+.ld-sw { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; margin-top:2rem; }
+.ld-sw div { border-radius:var(--radius); padding:1.2rem 1rem 1rem; min-height:140px; display:flex; flex-direction:column; justify-content:flex-end; font-size:var(--fs-xs); border:1px solid rgba(0,0,0,.08); }
+.ld-sw b { font-weight:600; font-size:var(--fs-sm); display:block; }
+.ld-sw span { opacity:.75; }
+@media (max-width:900px){ .ld-duo{grid-template-columns:1fr;} .ld-sw{grid-template-columns:1fr 1fr;} }/* tighter, even spacing between sections; neighbours on the same background share one gap */
+.section { padding-top:clamp(2.75rem,6vh,4rem); padding-bottom:clamp(2.75rem,6vh,4rem); }
+.hero { padding-bottom:clamp(2.5rem,5vh,3.5rem); }
+.slider-section { padding-top:clamp(2.75rem,6vh,4rem); padding-bottom:clamp(2.75rem,6vh,4rem); }
+.hero + .section--white, .section--white + .section--white, .section--tinted + .section--tinted { padding-top:0; }
+.section > :last-child { margin-bottom:0; }
+/* legibility */
+.sm-leaf { font-size: .75rem; }
+.scroll-hint { font-size: .72rem; }
+</style>
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="nav-logo">Alan <span>Thomas</span></div>
+  <a class="nav-back" href="../index.html">← Selected Works</a>
+</nav>
+
+<main class="page">
+
+  <section class="hero">
+    <div class="eyebrow">Logo Design · Brand Mark</div>
+    <h1 class="hero-title">Logo Design &amp; <em>Brand Identity</em></h1>
+    <p class="hero-desc">A logo for VEDARC, an architecture and construction company. The mark joins two ideas: knowledge, as the letter V for "Veda", and shelter, as the triangular roof of an A.</p>
+    <div class="meta-grid">
+      <div class="meta-item"><span class="meta-label">Client</span><span class="meta-value">VEDARC — Architecture &amp; Construction</span></div>
+      <div class="meta-item"><span class="meta-label">Role</span><span class="meta-value">Logo &amp; Brand Mark Designer</span></div>
+      <div class="meta-item"><span class="meta-label">Deliverables</span><span class="meta-value">Logo, Animation, Pattern, Visiting Cards, Mockups</span></div>
+      <div class="meta-item"><span class="meta-label">Tools</span><span class="meta-value">Illustrator, Photoshop, Figma</span></div>
+    </div>
+  </section>
+
+  <section class="section section--tinted" id="mark">
+    <div class="eyebrow">01 · The Mark</div>
+    <div class="gd-grid">
+      <div class="gd-copy">
+        <div class="gd-tags"><span class="gd-tag">Symbol</span><span class="gd-tag">Embossed gold</span></div>
+        <h2>A "V" that holds a roof</h2>
+        <p>The mark is a bold, angular V with a small triangle sitting inside it. Shown here foil-embossed on textured paper, as it would appear on stationery and signage.</p>
+        <div class="gd-points">
+          <div class="obs-item"><strong>The V:</strong> stands for "Veda" — wisdom, knowledge and the principles behind the company's approach to architecture and construction</div>
+          <div class="obs-item"><strong>The triangle:</strong> reads as the top of an "A" and as a roof, standing for shelter, security and ambition</div>
+          <div class="obs-item"><strong>The strokes:</strong> flat, sharp cuts keep it solid and structural, like a building element</div>
+        </div>
+      </div>
+      <div><div class="gd-shot"><img src="logo-design/img/logo-1.jpg" alt="VEDARC logo embossed in gold on textured paper" loading="lazy"></div><p class="gd-cap">Gold foil emboss on textured stock</p></div>
+    </div>
+  </section>
+
+  <section class="section section--white" id="concept">
+    <div class="eyebrow">02 · Concept</div>
+    <div class="gd-grid is-flip">
+      <div class="gd-copy">
+        <h2>Built on symbolism</h2>
+        <p>The idea behind VEDARC is that dreams are built on a strong foundation of knowledge and expertise. The logo carries that idea in one shape.</p>
+        <div class="gd-points">
+          <div class="obs-item">Trust: the V also works as a tick, a mark of assurance for buildings that are safe, sustainable and built to last</div>
+          <div class="obs-item">Aspiration: the roof triangle stands for the clients' dreams coming to life</div>
+          <div class="obs-item">Expertise: the sharp geometry signals a company that is precise about structure</div>
+        </div>
+      </div>
+      <div>
+        <div class="ld-pattern" role="img" aria-label="VEDARC repeating pattern built from the A and roof shapes"></div>
+        <p class="gd-cap">Supporting pattern: the V and roof shapes repeated into a border for print and web</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tinted" id="logo-animation">
+    <div class="eyebrow">03 · Logo Animation</div>
+    <div class="gd-grid">
+      <div class="gd-copy">
+        <div class="gd-tags"><span class="gd-tag">Motion</span><span class="gd-tag">Logo reveal</span></div>
+        <h2>The mark in motion</h2>
+        <p>A short animated reveal of the mark, made for video intros, presentations and social posts. It brings the embossed, paper-and-foil feel of the logo into motion.</p>
+      </div>
+      <div class="gd-shot"><video src="logo-design/logo-animation.mp4" poster="logo-design/img/logo-animation-poster.jpg" autoplay loop muted playsinline controls style="width:100%;display:block;background:#191919"></video></div>
+    </div>
+  </section>
+
+  <section class="section section--white" id="construction">
+    <div class="eyebrow">04 · Construction</div>
+    <div class="gd-grid is-flip">
+      <div class="gd-copy">
+        <h2>Drawn on a grid</h2>
+        <p>The mark is built on 60° construction lines. The arms of the V and the small roof triangle all share the same angles, so every cut in the logo lines up.</p>
+        <div class="gd-points">
+          <div class="obs-item">Equal-width arms keep the V stable when it is scaled very small</div>
+          <div class="obs-item">The triangle sits on the same baseline as the arms' tops, locking it to the V</div>
+        </div>
+      </div>
+      <div><div class="gd-shot"><img src="logo-design/img/logo-6.jpg" alt="VEDARC logo construction grid" loading="lazy"></div></div>
+    </div>
+  </section>
+  <section class="section section--tinted" id="lockups">
+    <div class="eyebrow">05 · Logo Lockups</div>
+    <div class="ds-head" style="display:flex;flex-direction:column;gap:1rem;margin-bottom:2.5rem">
+      <h2 style="font-size:var(--fs-xl);font-weight:600;letter-spacing:-0.03em;line-height:1">One mark, every background</h2>
+      <p style="color:var(--ink-muted);max-width:60ch;font-size:var(--fs-sm)">The symbol sits beside a lowercase wordmark in a soft, rounded sans-serif. The friendly type balances the sharp symbol. It was tested on dark, gold, white and black.</p>
+    </div>
+    <div class="ld-duo">
+      <figure style="margin:0"><div class="gd-shot"><img src="logo-design/img/logo-3.png" alt="VEDARC logo gold on navy" loading="lazy"></div><p class="gd-cap">Primary: gold on deep navy</p></figure>
+      <figure style="margin:0"><div class="gd-shot"><img src="logo-design/img/logo-4.png" alt="VEDARC logo white on gold" loading="lazy"></div><p class="gd-cap">Reversed: white on gold</p></figure>
+    </div>
+    <div class="gd-shot" style="margin-top:1.25rem"><img src="logo-design/img/logo-5.png" alt="VEDARC stacked logo in black on white and white on black" loading="lazy"></div>
+    <p class="gd-cap">Stacked version in one colour, positive and negative, for stamps, engraving and single-colour print</p>
+  </section>
+
+  <section class="section section--tinted" id="pattern-animation">
+    <div class="eyebrow">06 · Pattern Animation</div>
+    <div class="gd-grid is-flip">
+      <div class="gd-copy">
+        <div class="gd-tags"><span class="gd-tag">Motion</span><span class="gd-tag">Pattern</span></div>
+        <h2>The pattern, animated</h2>
+        <p>The roof and V shapes repeat into a border pattern. Animated, it becomes a loop that can run behind titles, on slides or across a website header.</p>
+      </div>
+      <div class="gd-shot"><img src="logo-design/img/logo-7.gif" alt="VEDARC pattern animation" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section class="section section--white" id="cards">
+    <div class="eyebrow">07 · Visiting Cards</div>
+    <div class="gd-grid">
+      <div class="gd-copy">
+        <div class="gd-tags"><span class="gd-tag">Print</span><span class="gd-tag">Stationery</span></div>
+        <h2>Cards in the brand colours</h2>
+        <p>Three card faces share one system: a navy card with the gold logo, a gold card with the white logo, and a light card for the contact details.</p>
+        <div class="gd-points">
+          <div class="obs-item">Contact side is plain white with the name in a heavy weight, so the details read at a glance</div>
+          <div class="obs-item">Colour sides carry only the logo, which keeps the card quiet and premium</div>
+          <div class="obs-item">Textured paper adds a tactile finish, like the embossed mark</div>
+        </div>
+      </div>
+      <div><div class="gd-shot"><img src="logo-design/img/logo-8.jpg" alt="VEDARC visiting cards" loading="lazy"></div></div>
+    </div>
+  </section>
+
+  <section class="section section--tinted" id="mockups">
+    <div class="eyebrow">08 · Mockups</div>
+    <div class="ds-head" style="display:flex;flex-direction:column;gap:1rem;margin-bottom:2.5rem">
+      <h2 style="font-size:var(--fs-xl);font-weight:600;letter-spacing:-0.03em;line-height:1">The logo on a building site</h2>
+      <p style="color:var(--ink-muted);max-width:60ch;font-size:var(--fs-sm)">For a construction brand, the logo has to work outdoors: on site hoardings and on shipping containers.</p>
+    </div>
+    <div class="ld-duo">
+      <figure style="margin:0"><div class="gd-shot"><img src="logo-design/img/logo-9.jpg" alt="VEDARC banner on scaffolding" loading="lazy"></div><p class="gd-cap">Site banner on scaffolding</p></figure>
+      <figure style="margin:0"><div class="gd-shot"><img src="logo-design/img/logo-10.jpg" alt="VEDARC logo on a shipping container" loading="lazy"></div><p class="gd-cap">Shipping container</p></figure>
+    </div>
+  </section>
+  <section class="section section--white" id="colour">
+    <div class="eyebrow">09 · Colour</div>
+    <div class="ds-head" style="display:flex;flex-direction:column;gap:1rem">
+      <h2 style="font-size:var(--fs-xl);font-weight:600;letter-spacing:-0.03em;line-height:1">Gold on deep blue</h2>
+      <p style="color:var(--ink-muted);max-width:60ch;font-size:var(--fs-sm)">Warm gold for craft and value, deep navy for stability and trust. Together they look like a premium construction firm. Hex values were sampled by eye from the artwork, so treat them as close approximations.</p>
+    </div>
+    <div class="ld-sw">
+      <div style="background:#E5AB66;color:#3a2410"><b>Vedic Gold</b><span>#E5AB66</span></div>
+      <div style="background:#1E4560;color:#fff"><b>Deep Navy</b><span>#1E4560</span></div>
+      <div style="background:#12272F;color:#fff"><b>Night</b><span>#12272F</span></div>
+      <div style="background:#F3EEE4;color:#3a3a3a"><b>Paper</b><span>#F3EEE4</span></div>
+    </div>
+  </section>
+
+</main>
+
+<div class="proj-nav">
+  <a class="proj-nav-link" href="../index.html">← All Projects</a>
+  <span class="proj-nav-center">Logo Design &amp; Brand Identity</span>
+  <a class="proj-nav-link" href="florida-roofing.html">Next project →</a>
+</div>
+<script src="../js/sfx.js?v=7"></script>
+<script src="../js/cursor.js?v=8"></script>
+</body>
+</html>

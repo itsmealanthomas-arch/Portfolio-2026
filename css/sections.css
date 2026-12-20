@@ -1,0 +1,908 @@
+    /* ══════════════════════════════════════════════════════
+       SECTION 3 — ABOUT ME
+    ══════════════════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --orange: #FF5500; --cream: #FCF4EA; --dark: #0E0E0E; }
+
+html, body {
+  background: var(--dark);
+  color: var(--cream);
+  font-family: 'Geist', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  /* clip does NOT create a new scroll container — sticky keeps working */
+  overflow-x: clip;
+}
+
+/* Fixed ABOUT ME label — permanently hidden on all screen sizes.
+   The .about-section-title inside the section already serves as the heading. */
+.about-label {
+  display: none !important; /* hidden on all sizes — section title shows instead */
+  position: fixed;
+  top: 2.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: var(--orange);
+  text-transform: uppercase;
+  z-index: 100;
+  pointer-events: none;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s;
+}
+
+/* About Me section heading — matches .works-title exactly */
+.about-section-header {
+  position: absolute;
+  top: clamp(28px, 4.5vh, 52px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  text-align: center;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.about-section-label {
+  font-size: clamp(9px, 0.75vw, 11px);
+  font-weight: 400;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(252, 244, 234, 0.38);
+}
+.about-section-title {
+  font-size: clamp(24px, 3vw, 46px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--cream);
+  margin-top: 4px;
+  line-height: 1;
+}
+
+/* Progress dots — hidden until about-section is active */
+.progress-dots {
+  position: fixed;
+  right: 2rem;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  z-index: 100;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s;
+}
+.dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(252, 244, 234, 0.2);
+  cursor: pointer;
+  transition: background 0.3s, transform 0.3s;
+  border: none;
+  padding: 0;
+}
+.dot.active {
+  background: var(--cream);
+  transform: scale(1.5);
+}
+
+/* Fade overlays — hidden until about-section is active */
+.fade-top,
+.fade-bottom {
+  position: absolute;   /* stays inside the About section so it scrolls away with it (was fixed → bled over More Works) */
+  left: 0;
+  right: 0;
+  height: 32vh;
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.fade-top {
+  top: 0;
+  background: linear-gradient(to bottom, var(--dark) 0%, transparent 100%);
+}
+.fade-bottom {
+  bottom: 0;
+  background: linear-gradient(to top, var(--dark) 0%, transparent 100%);
+}
+
+/* When about section is in view, show its fixed overlays */
+body.about-visible .about-label,
+body.about-visible .fade-top,
+body.about-visible .fade-bottom {
+  opacity: 1;
+}
+body.about-visible .progress-dots {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Scroll driver — height set by JS */
+.scroll-driver { position: relative; width: 100%; height: 100%; }
+
+/* Anchor pinned at centre of the sticky section */
+.cylinder-anchor {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  height: 0;
+  width: 100%;
+  overflow: visible;
+  z-index: 10;
+  /* perspective + perspectiveOrigin set by JS */
+}
+
+/* Zero-height cylinder list */
+.cylinder {
+  position: relative;
+  width: 100%;
+  height: 0;
+  list-style: none;
+  transform-style: preserve-3d;
+  /* rotateX set by JS RAF loop */
+}
+
+/* Each face — a single text line */
+.cylinder-face {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  /* translateX(-50%) centres horizontally
+     translateY(-50%) centres on the axis (top:0 = anchor = 50vh)
+     rotateX(-i*STEP) + translateZ(R) positions on cylinder surface */
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Text line — single style, all cream */
+.face-text {
+  font-family: 'Geist', system-ui, sans-serif;
+  font-size: 56px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--cream);
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+  display: block;
+  user-select: none;
+}
+
+/* Know More: plain orange text (same size as the other lines) with a tilted arrow on its left, no button shape */
+.know-more-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.08em;
+  font-family: 'Geist', system-ui, sans-serif;
+  font-size: 56px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--orange);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  background: none; border: 0; padding: 0; border-radius: 0;
+  user-select: none;
+}
+.km-arrow { width: 0.96em; height: 0.96em; flex: none; margin-right: 0.04em; }
+
+/* Mobile static About Me block — hidden on desktop/tablet, shown via mobile media query */
+.about-mobile-static {
+  display: none;
+}
+
+    /* ── About Me scroll-wrapper: tall outer container provides scroll travel ── */
+    #about-scroll-wrapper {
+      position: relative;
+      width: 100vw;
+      /* 100vh visible + 8 face-steps × 200px = 1600px of scroll travel */
+      height: calc(100vh + 1600px);
+      z-index: 2;              /* above #mw-scroll-wrapper in document flow */
+    }
+
+    #about-section {
+      position: sticky;
+      top: 0;
+      width: 100vw;
+      height: 100vh;
+      background: var(--dark);
+      color: var(--cream);
+      overflow: hidden;        /* clips MW canvas that might bleed through */
+      isolation: isolate;      /* new stacking context — MW stays behind */
+    }
+
+    /* ══════════════════════════════════════════════════════
+       SECTION 4 — MORE WORKS
+    ══════════════════════════════════════════════════════ */
+* { margin:0; padding:0; box-sizing:border-box; }
+/* mw global html/body rule removed for merge */
+/* mw-canvas positioning handled by #mw-canvas rule below */
+
+#nav {
+  position:absolute; top:28px; left:36px;
+  display:flex; align-items:center; gap:18px;
+  z-index:20;
+}
+#nav a {
+  color:rgba(26,20,16,.45); font-size:12px; font-weight:400;
+  letter-spacing:.03em; text-decoration:none; transition:color .2s;
+}
+#nav a:hover { color:#1a1410; }
+#nav .dot { color:rgba(26,20,16,.22); font-size:8px; }
+
+#counter {
+  position:absolute; top:28px; right:36px; z-index:20;
+  font-size:11px; font-weight:400; letter-spacing:.08em;
+  text-transform:uppercase; color:rgba(26,20,16,.35);
+  opacity:0; transition:opacity .4s;
+}
+
+#label {
+  position:absolute; bottom:36px; left:36px; z-index:20;
+  opacity:0; transition:opacity .35s; pointer-events:none;
+}
+#label .num {
+  font-size:52px; font-weight:800; letter-spacing:-.04em;
+  line-height:1; color:rgba(26,20,16,.10);
+  font-variant-numeric:tabular-nums;
+  display:inline-block; margin-right:14px; vertical-align:middle;
+}
+#label .meta { display:inline-block; vertical-align:middle; }
+#label .cat {
+  font-size:10px; font-weight:700; letter-spacing:.14em;
+  text-transform:uppercase; color:#FF5000; margin-bottom:3px;
+}
+#label .title {
+  font-size:22px; font-weight:700; letter-spacing:-.02em;
+  line-height:1.1; color:#1a1410;
+}
+
+#hint {
+  position:absolute; bottom:36px; right:36px; z-index:20;
+  display:flex; align-items:center; gap:10px;
+  font-size:11px; font-weight:400; letter-spacing:.08em;
+  text-transform:uppercase; color:rgba(26,20,16,.38);
+  transition:opacity .6s;
+}
+#hint svg { animation:bob 2s ease-in-out infinite; }
+@keyframes bob { 0%,100%{transform:translateY(0)} 50%{transform:translateY(4px)} }
+
+#back {
+  position:absolute; bottom:36px; right:36px; z-index:20;
+  font-size:11px; font-weight:500; letter-spacing:.06em;
+  text-transform:uppercase; color:rgba(26,20,16,.5);
+  text-decoration:none; border:1px solid rgba(26,20,16,.18);
+  padding:9px 16px; border-radius:3px;
+  opacity:0; pointer-events:none;
+  transition:opacity .4s, color .2s, border-color .2s;
+}
+#back.vis { opacity:1; pointer-events:auto; }
+#back:hover { color:#1a1410; border-color:rgba(26,20,16,.4); }
+
+/* Loading indicator — fades out once first image loads */
+#loader {
+  position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+  z-index:30; pointer-events:none;
+  transition:opacity .6s;
+}
+#loader span {
+  font-size:11px; font-weight:400; letter-spacing:.12em;
+  text-transform:uppercase; color:rgba(26,20,16,.35);
+}
+    /* More Works section heading — matches .works-title exactly */
+    .mw-section-header {
+      position: absolute;
+      top: clamp(28px, 4.5vh, 52px);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 20;
+      text-align: center;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+    .mw-section-label {
+      font-size: clamp(9px, 0.75vw, 11px);
+      font-weight: 400;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: rgba(26, 10, 0, 0.38);
+    }
+    .mw-section-title {
+      font-size: clamp(24px, 3vw, 46px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: #1a0a00;
+      margin-top: 4px;
+      line-height: 1;
+    }
+
+    /* ── More Works scroll wrapper — creates tall scroll space ── */
+    #mw-scroll-wrapper {
+      position: relative;
+      width: 100vw;
+      /* Height: 100vh (visible section) + 5000px scroll travel for the gallery.
+         Scroll travel of 5000px × SPEED(0.55) ≈ 2750 world-units.
+         Z_MAX = (N-1)*Z_STEP+600 = 9600. We scale so full range = 5000px. */
+      height: calc(100vh + 9000px);
+      z-index: 1; /* below #about-section (z-index: 2) */
+    }
+
+    #more-works-section {
+      position: sticky;
+      top: 0;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background: var(--cream);
+      /* Sticky keeps it pinned while .mw-scroll-wrapper scrolls */
+    }
+    #mw-canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+
+    /* ══════════════════════════════════════════════════════
+       SECTION 5 — FOOTER
+    ══════════════════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --font: 'Geist', system-ui, sans-serif; }
+  html, body { overflow-x: clip; }
+
+  .portfolio-footer {
+    position: relative;
+    width: 100%;
+    /* same colours as the banner, sampled from the hero video: deep orange edges, warm glow from below */
+    background: radial-gradient(ellipse 75% 115% at 56% 100%, #ffa623 0%, #ff9214 30%, #ff7c0c 62%, #ff6a0c 100%);
+    font-family: var(--font);
+    overflow: hidden;
+    color: white;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* TOP CONTACT ROW */
+  .footer-top {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    padding: 1.5rem 3rem;
+    flex-wrap: wrap;
+    flex-shrink: 0;
+  }
+  .footer-contact-group { display: flex; gap: 2.5rem; flex-wrap: wrap; }
+  .footer-contact-item { display: flex; flex-direction: column; gap: 0.15rem; }
+  .footer-contact-label {
+    font-size: 0.6rem; font-weight: 700; letter-spacing: 0.18em;
+    opacity: 0.65; text-transform: uppercase;
+  }
+  .footer-contact-value {
+    font-size: 0.82rem; font-weight: 500; letter-spacing: 0.03em;
+    opacity: 0.95; text-decoration: none; color: white;
+  }
+  .footer-contact-value:hover { opacity: 1; text-decoration: none; }
+  .footer-social-links { display: flex; gap: 0.9rem; align-items: center; margin-top: 0.1rem; }
+  .footer-social-links a {
+    font-size: 0.75rem; font-weight: 600; color: white; text-decoration: none;
+    letter-spacing: 0.04em; opacity: 0.85; padding: 0.15rem 0.5rem;
+    border: 1px solid rgba(255,255,255,0.35); border-radius: 3px;
+    transition: opacity 0.2s, border-color 0.2s;
+  }
+  .footer-social-links a:hover { opacity: 1; border-color: rgba(255,255,255,0.75); }
+
+  /* DIVIDER */
+  .footer-divider {
+    width: calc(100% - 6rem); margin: 0 3rem;
+    height: 1px; background: rgba(255,255,255,0.3); flex-shrink: 0;
+  }
+
+  /* MAIN BODY */
+  .footer-body {
+    position: relative;
+    height: 420px;
+    flex-shrink: 0;
+  }
+
+  /* PHYSICS LAYER — full area, icons float freely */
+  #physics-layer {
+    position: absolute;
+    inset: 0;
+    overflow: visible;
+    pointer-events: none;
+    z-index: 2;
+  }
+  #physics-layer .icon-badge { pointer-events: all; }
+
+  /* GLASS BADGE */
+  .icon-badge {
+    position: absolute;
+    width: 88px; height: 88px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(16px) saturate(1.6);
+    -webkit-backdrop-filter: blur(16px) saturate(1.6);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow:
+      0 8px 32px rgba(0, 0, 0, 0.22),
+      0 2px 8px rgba(0, 0, 0, 0.12),
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.6),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.08);
+    will-change: transform;
+    transform-origin: center center;
+    cursor: grab;
+    user-select: none;
+    overflow: hidden;
+    transition: box-shadow 0.15s;
+  }
+  .icon-badge::before {
+    content: '';
+    position: absolute;
+    top: -28%; left: -15%;
+    width: 130%; height: 52%;
+    background: linear-gradient(165deg,
+      rgba(255,255,255,0.45) 0%,
+      rgba(255,255,255,0.08) 60%,
+      transparent 100%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .icon-badge:active { cursor: grabbing; }
+  .icon-badge:hover {
+    box-shadow:
+      0 12px 40px rgba(0,0,0,0.3),
+      0 4px 12px rgba(0,0,0,0.18),
+      inset 0 1.5px 0 rgba(255,255,255,0.7),
+      inset 0 -1px 0 rgba(0,0,0,0.08);
+  }
+  /* Soft contrast backing — lifts logos off orange background */
+  .icon-badge .logo-bg {
+    position: absolute;
+    width: 62%; height: 62%;
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 40%,
+      rgba(255,255,255,0.72) 0%,
+      rgba(255,255,255,0.48) 55%,
+      rgba(255,255,255,0.18) 100%);
+    pointer-events: none;
+    z-index: 1;
+  }
+  /* Single logo per badge — slightly smaller to give backing breathing room */
+  .icon-badge img {
+    width: 52%; height: 52%;
+    object-fit: contain;
+    pointer-events: none;
+    position: relative; z-index: 2;
+    filter: drop-shadow(0 1px 4px rgba(0,0,0,0.22));
+    border-radius: 10px;
+  }
+
+  /* BACK TO TOP */
+  .back-to-top {
+    position: absolute; top: 2rem; right: 3.5rem;
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.15em;
+    text-transform: uppercase; color: white; text-decoration: none;
+    opacity: 0.8; transition: opacity 0.2s;
+    z-index: 20; /* above physics layer */
+  }
+  .back-to-top:hover { opacity: 1; }
+
+  /* BOTTOM-LEFT TEXT — always on top, never clipped */
+  .footer-bottom-left {
+    position: absolute; bottom: 2.5rem; left: 3rem;
+    z-index: 20; /* above physics layer */
+    max-width: 55%;
+    pointer-events: none; /* let clicks pass through to badges behind */
+  }
+  .footer-message { display: flex; flex-direction: column; gap: 0; margin-bottom: 1.5rem; }
+  .footer-message span {
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    font-weight: 800; letter-spacing: -0.02em; line-height: 1.1;
+    color: white; display: block;
+    /* text-stroke keeps letters readable even with badges behind */
+    -webkit-text-stroke: 0px transparent;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.15);
+  }
+  .footer-copyright {
+    font-size: 0.65rem; font-weight: 500;
+    letter-spacing: 0.12em; opacity: 0.6; text-transform: uppercase;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .footer-top { padding: 1.2rem 1.5rem; gap: 1rem; }
+    .footer-divider { width: calc(100% - 3rem); margin: 0 1.5rem; }
+    .footer-body { height: 340px; }
+    .footer-bottom-left { left: 1.5rem; max-width: 70%; bottom: 1.5rem; }
+    .footer-message span { font-size: clamp(1.2rem, 5vw, 1.8rem); }
+    .back-to-top { right: 1.5rem; top: 1.5rem; }
+    .icon-badge { width: 72px; height: 72px; }
+  }
+
+  /* ══════════════════════════════════════════════════════
+     RESPONSIVE FIXES — mobile / tablet
+     All rules below are additive overrides only.
+     Desktop layout (> 768px) is untouched.
+  ══════════════════════════════════════════════════════ */
+
+  /* ── TABLET (≤ 900px) ─────────────────────────────── */
+  @media (max-width: 900px) {
+
+    /* — Banner: widen nav pill on tablet — */
+    .nav {
+      width: min(480px, 72vw);
+    }
+    .nav__menu {
+      width: min(480px, 72vw);
+    }
+
+    /* — About Me: scale down rotating cylinder text on tablet — */
+    .face-text {
+      font-size: clamp(28px, 5vw, 44px);
+      white-space: nowrap; /* keep nowrap on tablet — only wrap on mobile */
+    }
+
+    /* — Selected Works: smaller label text so it doesn't crowd the canvas — */
+    .works-label, .works-title {
+      text-align: center;
+    }
+  }
+
+  /* ── MOBILE (≤ 600px) ─────────────────────────────── */
+  @media (max-width: 600px) {
+
+    /* ── 1. BANNER ──────────────────────────────────── */
+
+    /* Nav pill: full-width minus margins on mobile */
+    .nav {
+      width: calc(100vw - 48px);
+      padding: 14px 20px;
+      margin-top: clamp(16px, 3vh, 28px);
+    }
+    .nav__menu {
+      width: calc(100vw - 48px);
+    }
+
+    /* Name: scale down so "Alan Thomas" fits without clipping */
+    .hero__name-word {
+      font-size: clamp(52px, 14vw, 80px);
+      line-height: 0.9;
+    }
+
+    /* Role designation: bring tighter to the name on mobile */
+    .hero__role {
+      margin-bottom: clamp(2px, 0.6vw, 4px);
+    }
+    .hero__role-text {
+      font-size: clamp(9px, 2.6vw, 13px);
+      letter-spacing: 0.14em;
+    }
+
+    /* Bottom padding: a bit more room so name isn't flush with edge */
+    .hero__bottom {
+      padding-bottom: clamp(10px, 2.5vh, 24px);
+    }
+
+    /* ── 2. ABOUT ME (mobile only) — static layout, no animation ── */
+
+    /* Wrapper: normal document flow, no extra scroll travel */
+    #about-scroll-wrapper {
+      height: auto !important;
+      position: relative;
+    }
+
+    /* Section: normal block, no sticky */
+    #about-section {
+      position: relative !important;
+      height: auto !important;
+      min-height: 0 !important;
+      overflow: visible !important;
+      padding: 72px 28px 64px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    /* Hide the animation elements completely */
+    #about-section .fade-top,
+    #about-section .fade-bottom,
+    #about-section .progress-dots,
+    #about-section .scroll-driver,
+    #about-section .cylinder-anchor,
+    #about-section .cylinder {
+      display: none !important;
+    }
+
+    /* Keep the section header but adjust positioning for static flow */
+    .about-section-header {
+      position: relative !important;
+      top: auto !important;
+      left: auto !important;
+      transform: none !important;
+      white-space: normal;
+      width: 100%;
+      text-align: center;
+      margin-bottom: 36px;
+      pointer-events: auto;
+    }
+    .about-section-label {
+      font-size: 10px;
+      letter-spacing: 0.22em;
+    }
+    .about-section-title {
+      font-size: clamp(28px, 7vw, 38px);
+    }
+
+    /* Static About Me content block — exact original content, no animation */
+    .about-mobile-static {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 32px;
+      width: 100%;
+    }
+
+    /* Lines list — same visual style as the desktop face-text */
+    .about-mobile-lines {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      width: 100%;
+    }
+    .about-mobile-lines li {
+      font-family: 'Geist', system-ui, sans-serif;
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.5;
+      letter-spacing: 0.01em;
+      color: var(--cream);
+      text-align: center;
+      white-space: normal;
+    }
+
+/* Know More — same size as the lines above, orange, tilted arrow on the left */
+.about-mobile-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  font-family: 'Geist', system-ui, sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+  color: var(--orange);
+  text-decoration: none;
+}
+.about-mobile-btn .km-arrow { width: 0.96em; height: 0.96em; }
+
+    /* ── 3. SELECTED WORKS (mobile — scroll-driven, same as desktop) ── */
+
+    /* On mobile the carousel is scroll-driven, same as desktop.
+       Vertical page scroll advances cards horizontally.
+       SW_SCROLL_PX_MOBILE = 2000 → 400px per card × 5 cards.
+       The sticky #works-section locks to the viewport while the user
+       scrolls through the wrapper; once the last card is reached the
+       wrapper releases and normal page scroll resumes. */
+    #sw-scroll-wrapper {
+      width: 100vw;
+      max-width: 100vw;
+      height: calc(100vh + 2000px); /* scroll travel for 5 cards on mobile */
+      overflow: visible;
+    }
+
+    #works-section {
+      width: 100vw;
+      max-width: 100vw;
+      overflow: hidden;
+      cursor: default; /* no custom cursor on mobile */
+    }
+
+    /* Section header: prevent long titles wrapping awkwardly */
+    .works-header {
+      white-space: normal;
+      width: calc(100vw - 48px);
+      text-align: center;
+    }
+
+    /* Scroll hint: hide on mobile to reduce clutter */
+    .scroll-hint {
+      display: none;
+    }
+
+    /* Project indicator: smaller text on mobile */
+    .project-name {
+      font-size: clamp(10px, 2.5vw, 12px);
+    }
+
+    /* Section headers across all sections: allow wrap on mobile */
+    .about-section-header,
+    .mw-section-header {
+      white-space: normal;
+      width: calc(100vw - 48px);
+      text-align: center;
+    }
+
+    /* ── 4. FOOTER ──────────────────────────────────── */
+
+    /* Hide floating physics icons on mobile only */
+    #physics-layer {
+      display: none !important;
+    }
+
+    /* Keep footer body visible and tidy without the physics icons */
+    .footer-body {
+      height: auto;
+      min-height: 240px;
+      padding-bottom: 2rem;
+    }
+
+    /* Footer text: stack neatly */
+    .footer-bottom-left {
+      position: relative;
+      left: auto;
+      bottom: auto;
+      padding: 1.5rem 1.5rem 0;
+      max-width: 100%;
+    }
+
+    /* Back-to-top: keep it visible */
+    .back-to-top {
+      position: relative;
+      display: inline-block;
+      top: auto;
+      right: auto;
+      padding: 1.2rem 1.5rem 0.4rem;
+      float: right;
+    }
+
+    /* Footer top: stack contact info vertically */
+    .footer-contact-group {
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    /* Social links: allow wrap on very small screens */
+    .footer-social-links {
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+  }
+
+  /* ── VERY SMALL (≤ 390px) — extra safety ─────────── */
+  @media (max-width: 390px) {
+    .hero__name-word {
+      font-size: clamp(44px, 12.5vw, 60px);
+    }
+    .hero__role-text {
+      font-size: 9px;
+      letter-spacing: 0.10em;
+    }
+    .about-mobile-lines li {
+      font-size: 16px;
+    }
+    .about-section-title {
+      font-size: 26px;
+    }
+  }
+/* ═══ Phone / tablet fixes (desktop untouched) ═══ */
+@media (max-width: 600px) {
+  /* More Works: the caption and the "scroll" hint used to collide at the bottom */
+  #hint { display: none; }
+  #label { left: 20px; bottom: 28px; right: 20px; }
+  #label .num { font-size: 36px; margin-right: 10px; }
+  #label .title { font-size: 17px; }
+  #label .cat { font-size: 9px; }
+  /* counter was hidden behind the full-width nav pill */
+  #counter { top: 84px; right: 20px; }
+}
+@media (min-width: 601px) and (max-width: 1024px) {
+  #label { left: 28px; bottom: 30px; }
+  #hint { right: 28px; bottom: 30px; }
+}
+
+/* Landscape phones (short screens): keep the Selected Works caption and hint out of the artwork's way */
+@media (max-height: 500px) and (max-width: 1024px) {
+  .hud--works .hud-works__heading { font-size: 15px; }
+  .hud--works .hud-works__hint { display: none; }
+  #hint { display: none; }
+  #label .num { font-size: 30px; }
+  #label .title { font-size: 15px; }
+}
+
+/* ═══ Phone / tablet polish (desktop untouched) ═══ */
+@media (max-width: 600px) {
+  /* About Me: a proper full-screen panel with the lines centred and sized like the desktop type */
+  #about-section {
+    min-height: 100vh !important;
+    min-height: 100svh !important;
+    justify-content: center !important;
+    padding: 96px 24px 72px !important;
+  }
+  .about-section-header { margin-bottom: 28px; }
+  .about-mobile-static { gap: 26px; }
+  .about-mobile-lines { gap: 2px; }
+  .about-mobile-lines li {
+    font-size: clamp(30px, 10.4vw, 46px);
+    font-weight: 800;
+    line-height: 1.06;
+    letter-spacing: -0.035em;
+  }
+  .about-mobile-btn {
+    font-size: clamp(30px, 10.4vw, 46px);
+    font-weight: 800;
+    line-height: 1.06;
+    letter-spacing: -0.035em;
+    gap: 0.14em;
+  }
+}
+@media (max-width: 900px) {
+  /* Know More matches the size of the rotating lines on tablets */
+  .know-more-btn { font-size: clamp(28px, 5vw, 44px); }
+}
+@media (max-width: 1024px) {
+  /* no floating tool icons in the footer on phone and tablet */
+  #physics-layer { display: none !important; }
+  .footer-body { height: auto; min-height: 260px; }
+  /* More Works counter: moved from the top to the bottom, above the caption */
+  #counter { top: auto; bottom: 92px; left: 28px; right: auto; }
+}
+@media (max-width: 600px) {
+  #counter { bottom: 84px; left: 20px; right: auto; top: auto; }
+}
+
+/* Tablet About Me: bigger rotating lines so the tall screen isn't mostly empty */
+@media (min-width: 601px) and (max-width: 1024px) {
+  .face-text, .know-more-btn { font-size: clamp(60px, 10vw, 92px); }
+  .about-section-title { font-size: 34px; }
+  .about-section-label { font-size: 11px; }
+}
+@media (min-width: 601px) and (max-width: 1024px) {
+  .know-more-btn { font-size: clamp(44px, 7.6vw, 78px); }
+}
+
+/* Phones: About Me slides straight up over the last project (no empty black stretch) */
+@media (max-width: 600px) {
+  #about-scroll-wrapper { margin-top: -100vh; }
+}
+@media (max-width: 600px) {
+  body:not(.about-live) #about-section:not(.is-scaling) { visibility: visible !important; }
+}
+@media (max-width: 600px) {
+  .hud--works { z-index: 5 !important; }
+}
+
+/* Phones: About Me hugs its content so the text starts right as the section slides in (no empty black top) */
+@media (max-width: 600px) {
+  #about-section {
+    min-height: 0 !important;
+    justify-content: flex-start !important;
+    padding: 84px 24px 72px !important;
+  }
+}
+
+/* Tablet: the small "Scroll" hint ran into the project caption */
+@media (max-width: 1024px) {
+  .hud--works .hud-works__hint { display: none; }
+}
+
+/* ── Legibility and tap targets ── */
+.about-section-label, .mw-section-label, .footer-contact-label { font-size: 11px !important; }
+.footer-copyright { font-size: 0.72rem; }
+@media (max-width: 600px) {
+  .hero__role-text { font-size: 11px !important; }
+  .footer-contact-value { display: inline-block; padding: 10px 0; }
+  .footer-social-links a { min-height: 40px; display: inline-flex; align-items: center; }
+  /* keep the About heading clear of the menu bar */
+  #about-section { padding-top: 112px; }
+}

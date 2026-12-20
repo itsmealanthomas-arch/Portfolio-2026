@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Graphic Design Projects | Alan Thomas</title>
+  <meta name="description" content="Posters, mailers and event design by Alan Thomas.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Graphic Design Projects | Alan Thomas">
+  <meta property="og:description" content="Posters, mailers and event design by Alan Thomas.">
+  <meta property="og:image" content="../assets/images/graphic-design.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+
+/* ═══════════════════════════════════════════════
+   DESIGN TOKENS — yeqq-inspired palette
+═══════════════════════════════════════════════ */
+:root {
+  --bg:        #f8f8f8;
+  --surface:   #fefefe;
+  --ink:       #111111;
+  --ink-muted: #656565;
+  --ink-faint: #989898;
+  --border:    #e8e8e8;
+  --border-md: #dcdcdc;
+
+  --accent:    #FF5500;   /* portfolio orange */
+  --accent-lt: #fff3ee;
+
+  --font: 'Outfit', system-ui, sans-serif;
+  --ease: cubic-bezier(.76, 0, .24, 1);
+
+  --fs-xs:  .8125rem;    /* 13px */
+  --fs-sm:  .9375rem;    /* 15px */
+  --fs-base: 1rem;       /* 16px */
+  --fs-md:  1.125rem;    /* 18px */
+  --fs-lg:  1.4rem;
+  --fs-xl:  clamp(2rem, 4vw, 3.5rem);
+  --fs-2xl: clamp(2.5rem, 6vw, 5rem);
+
+  --radius: 6px;
+  --pad-x:  clamp(1.5rem, 8vw, 9rem);
+}
+
+/* ═══════════════════════════════════════════════
+   RESET & BASE
+═══════════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font);
+  font-size: var(--fs-base);
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+p { font-weight: 300; line-height: 1.65; color: var(--ink); }
+
+/* ═══════════════════════════════════════════════
+   NAV
+═══════════════════════════════════════════════ */
+.site-nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem var(--pad-x);
+  background: rgba(248,248,248,0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo {
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  opacity: 0.85;
+}
+.nav-logo span { color: var(--accent); }
+.nav-back {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  font-size: var(--fs-xs);
+  font-weight: 300;
+  color: var(--ink-muted);
+  padding: 0.4em 0.75em;
+  border-radius: var(--radius);
+  transition: background 0.2s var(--ease), color 0.2s var(--ease);
+}
+.nav-back:hover {
+  background: var(--border);
+  color: var(--ink);
+}
+
+/* ═══════════════════════════════════════════════
+   PAGE WRAPPER
+═══════════════════════════════════════════════ */
+.page {
+  padding-top: 5rem; /* nav height */
+}
+
+/* ═══════════════════════════════════════════════
+   SECTION UTILITY
+═══════════════════════════════════════════════ */
+.section {
+  padding: clamp(5rem, 12vh, 9rem) var(--pad-x);
+}
+.section--white {
+  background: var(--surface);
+}
+.section--tinted {
+  background: var(--bg);
+}
+.section--accent {
+  background: var(--accent-lt);
+}
+
+/* ═══════════════════════════════════════════════
+   EYEBROW / LABEL
+═══════════════════════════════════════════════ */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  font-size: var(--fs-xs);
+  font-weight: 300;
+  color: var(--ink-muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+}
+.eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 1.4em;
+  height: 1px;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+
+/* ═══════════════════════════════════════════════
+   HERO SECTION
+═══════════════════════════════════════════════ */
+.hero {
+  padding: clamp(7rem, 16vh, 12rem) var(--pad-x) clamp(5rem, 10vh, 8rem);
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  background: var(--surface);
+}
+.hero-title {
+  font-size: var(--fs-2xl);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+  max-width: 14ch;
+}
+.hero-title em {
+  font-style: normal;
+  color: var(--accent);
+}
+.hero-desc {
+  font-size: var(--fs-md);
+  font-weight: 300;
+  line-height: 1.6;
+  color: var(--ink-muted);
+  max-width: 52ch;
+}
+
+/* meta grid */
+.meta-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.5rem 4rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+}
+.meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4em;
+}
+.meta-label {
+  font-size: var(--fs-xs);
+  font-weight: 300;
+  color: var(--ink-faint);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.meta-value {
+  font-size: var(--fs-sm);
+  font-weight: 400;
+  color: var(--ink);
+}
+
+/* ═══════════════════════════════════════════════
+   TWO-COL CASE STUDY ITEM (yeqq pattern)
+═══════════════════════════════════════════════ */
+.cs-list {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(3rem, 7vh, 5.5rem);
+}
+.cs-item {
+  display: grid;
+  grid-template-columns: minmax(6em, 14vw) minmax(0, 46em);
+  gap: 2vw 4vw;
+  align-items: start;
+}
+.cs-label {
+  font-size: var(--fs-xs);
+  font-weight: 300;
+  color: var(--ink-faint);
+  padding-top: 0.2em;
+  letter-spacing: 0.04em;
+}
+.cs-body { }
+.cs-heading {
+  font-size: var(--fs-lg);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin-bottom: 1rem;
+}
+.cs-text {
+  font-size: var(--fs-sm);
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--ink-muted);
+  max-width: 52ch;
+}
+.cs-text + .cs-text { margin-top: 0.9em; }
+
+/* ═══════════════════════════════════════════════
+   FULL-WIDTH IMAGE (original design showcase)
+═══════════════════════════════════════════════ */
+.img-full {
+  width: 100%;
+  display: block;
+}
+/* Tall screenshot container — cap height so user scrolls page not image */
+.screenshot-wrap {
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+.screenshot-wrap img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* single narrow screenshot */
+.screenshot-narrow {
+  max-width: 540px;
+  margin: 0 auto;
+}
+
+/* ═══════════════════════════════════════════════
+   BEFORE SECTION — single image, labelled
+═══════════════════════════════════════════════ */
+.before-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+.before-label-block {
+  position: sticky;
+  top: 7rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+.before-label-block h2 {
+  font-size: var(--fs-xl);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.before-label-block p {
+  font-size: var(--fs-sm);
+  color: var(--ink-muted);
+}
+.before-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  font-size: var(--fs-xs);
+  font-weight: 400;
+  color: var(--ink-muted);
+  background: var(--border);
+  padding: 0.3em 0.7em;
+  border-radius: 2em;
+}
+.before-observations {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.obs-item {
+  display: flex;
+  gap: 0.6em;
+  font-size: var(--fs-xs);
+  font-weight: 300;
+  color: var(--ink-muted);
+  line-height: 1.5;
+}
+.obs-item::before {
+  content: '—';
+  flex-shrink: 0;
+  color: var(--ink-faint);
+}
+
+/* ═══════════════════════════════════════════════
+   COMPARISON SLIDER
+═══════════════════════════════════════════════ */
+.slider-section {
+  background: var(--ink);
+  padding: clamp(4rem, 10vh, 7rem) var(--pad-x);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.5rem;
+}
+.slider-header {
+  text-align: center;
+}
+.slider-header .eyebrow {
+  color: rgba(255,255,255,0.45);
+}
+.slider-header .eyebrow::before {
+  background: var(--accent);
+}
+.slider-header h2 {
+  font-size: var(--fs-xl);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: #fff;
+  margin-top: 0.5rem;
+}
+.slider-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 580px;
+  aspect-ratio: 1440 / 6759;
+  overflow: hidden;
+  cursor: ew-resize;
+  user-select: none;
+  border-radius: var(--radius);
+  box-shadow: 0 32px 80px rgba(0,0,0,0.5);
+}
+.slider-img {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+.slider-after { z-index: 1; }
+.slider-before {
+  z-index: 2;
+  clip-path: inset(0 50% 0 0);
+}
+.slider-divider {
+  position: absolute;
+  top: 0; bottom: 0;
+  left: 50%;
+  width: 2px;
+  background: #fff;
+  z-index: 10;
+  transform: translateX(-50%);
+}
+.slider-handle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 48px;
+  height: 48px;
+  background: #fff;
+  border-radius: 50%;
+  z-index: 11;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  cursor: ew-resize;
+}
+.slider-handle svg {
+  width: 20px;
+  height: 20px;
+  color: var(--ink);
+}
+.slider-label {
+  position: absolute;
+  bottom: 1.25rem;
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  z-index: 12;
+  padding: 0.3em 0.75em;
+  border-radius: 2em;
+  pointer-events: none;
+}
+.label-before {
+  left: 1rem;
+  background: rgba(0,0,0,0.7);
+  color: #fff;
+}
+.label-after {
+  right: 1rem;
+  background: rgba(255,255,255,0.9);
+  color: var(--ink);
+}
+.slider-hint {
+  font-size: var(--fs-xs);
+  font-weight: 300;
+  color: rgba(255,255,255,0.4);
+  letter-spacing: 0.04em;
+}
+
+/* ═══════════════════════════════════════════════
+   WHAT CHANGED — comparison table
+═══════════════════════════════════════════════ */
+.compare-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.compare-row {
+  display: grid;
+  grid-template-columns: minmax(7em, 15vw) 1fr 1fr;
+  gap: 0;
+  border-bottom: 1px solid var(--border);
+  padding: 1.75rem 0;
+}
+.compare-row:first-child {
+  border-top: 1px solid var(--border);
+}
+.compare-category {
+  font-size: var(--fs-xs);
+  font-weight: 400;
+  color: var(--ink-faint);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding-right: 1.5rem;
+  padding-top: 0.1em;
+}
+.compare-cell {
+  font-size: var(--fs-sm);
+  font-weight: 300;
+  line-height: 1.6;
+  color: var(--ink-muted);
+  padding: 0 1.5rem 0 0;
+}
+.compare-cell.after-cell {
+  color: var(--ink);
+  font-weight: 400;
+}
+.compare-header {
+  display: grid;
+  grid-template-columns: minmax(7em, 15vw) 1fr 1fr;
+  gap: 0;
+  padding: 0 0 1rem;
+  margin-bottom: 0;
+}
+.compare-header-label {
+  font-size: var(--fs-xs);
+  font-weight: 300;
+  color: var(--ink-faint);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.compare-header-label.accent { color: var(--accent); }
+
+/* ═══════════════════════════════════════════════
+   AFTER SHOWCASE
+═══════════════════════════════════════════════ */
+.showcase-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  align-items: center;
+}
+.showcase-img-wrap {
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+}
+.showcase-img-wrap img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ═══════════════════════════════════════════════
+   PROJECT NAVIGATION
+═══════════════════════════════════════════════ */
+.proj-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2.5rem var(--pad-x);
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+.proj-nav-link {
+  font-size: var(--fs-xs);
+  font-weight: 300;
+  color: var(--ink-muted);
+  padding: 0.4em 0.75em;
+  border-radius: var(--radius);
+  transition: background 0.2s var(--ease), color 0.2s var(--ease);
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+}
+.proj-nav-link:hover {
+  background: var(--border);
+  color: var(--ink);
+}
+.proj-nav-center {
+  font-size: var(--fs-xs);
+  font-weight: 300;
+  color: var(--ink-faint);
+  letter-spacing: 0.04em;
+}
+
+/* ═══════════════════════════════════════════════
+   DIVIDER
+═══════════════════════════════════════════════ */
+.divider {
+  width: 100%;
+  height: 1px;
+  background: var(--border);
+  margin: 0;
+}
+
+/* ═══════════════════════════════════════════════
+   IMPROVEMENTS GRID
+═══════════════════════════════════════════════ */
+.improvements-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-top: 2.5rem;
+}
+.improvement-card {
+  background: var(--surface);
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.improvement-card h3 {
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+.improvement-card p {
+  font-size: var(--fs-xs);
+  font-weight: 300;
+  color: var(--ink-muted);
+  line-height: 1.6;
+}
+.improvement-num {
+  font-size: var(--fs-xs);
+  font-weight: 300;
+  color: var(--accent);
+  margin-bottom: 0.25rem;
+}
+
+/* ═══════════════════════════════════════════════
+   INTRO PARAGRAPH BLOCK
+═══════════════════════════════════════════════ */
+.intro-block {
+  max-width: 60ch;
+}
+.intro-block p {
+  font-size: var(--fs-md);
+  font-weight: 300;
+  line-height: 1.65;
+  color: var(--ink-muted);
+}
+
+/* ═══════════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════════ */
+@media (max-width: 1024px) {
+  .before-layout {
+    grid-template-columns: 1fr;
+  }
+  .before-label-block {
+    position: static;
+  }
+  .compare-row, .compare-header {
+    grid-template-columns: minmax(6em, 20vw) 1fr 1fr;
+  }
+}
+@media (max-width: 768px) {
+  :root {
+    --pad-x: 1.5rem;
+  }
+  .cs-item {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+  .cs-label {
+    font-size: 0.7rem;
+    color: var(--accent);
+  }
+  .compare-row, .compare-header {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+  .compare-category {
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .improvements-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .meta-grid {
+    gap: 1.75rem 2.5rem;
+  }
+}
+@media (max-width: 480px) {
+  .improvements-grid {
+    grid-template-columns: 1fr;
+  }
+  .hero-title {
+    letter-spacing: -0.03em;
+  }
+  .slider-wrap {
+    max-width: 100%;
+  }
+}
+
+/* ════════════════════════════════════════
+   SECTIONED SCREENSHOT STYLES
+   ════════════════════════════════════════ */
+.showcase-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.25), 0 4px 12px rgba(0,0,0,0.15);
+}
+.showcase-section-fig {
+  margin: 0;
+  position: relative;
+  display: block;
+}
+.showcase-section-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: none;
+}
+.showcase-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(17,17,17,0.72);
+  backdrop-filter: blur(4px);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.4rem 0.8rem;
+  margin: 0;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.showcase-section-fig:hover .showcase-caption {
+  opacity: 1;
+}
+
+/* Before screenshot sections */
+.screenshot-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.18);
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.before-section-fig {
+  margin: 0;
+  position: relative;
+  display: block;
+}
+.before-section-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.before-section-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(0,0,0,0.65);
+  color: rgba(255,255,255,0.9);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 0.35rem 0.75rem;
+  margin: 0;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.before-section-fig:hover .before-section-caption {
+  opacity: 1;
+}
+
+/* ═══ DESIGN SYSTEM (colour · type · site map) ═══ */
+.ds-head { display:flex; flex-direction:column; gap:1rem; margin-bottom:3rem; }
+.ds-head h2 { font-size: var(--fs-xl); font-weight:600; letter-spacing:-0.03em; line-height:1; }
+.ds-head p { color:var(--ink-muted); max-width:56ch; font-size:var(--fs-sm); }
+.swatches { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1px; background:var(--border); border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; }
+.swatch { background:var(--surface); display:flex; flex-direction:column; }
+@media (min-width:900px){ .swatches{grid-template-columns:repeat(4,1fr);} .swatch:last-child{grid-column:span 3;} }
+.swatch-chip { height:160px; position:relative; }
+.swatch-chip.is-grad { background:linear-gradient(180deg,#D1E3E7 0%,#2074FB 55%,#134290 100%); }
+.swatch-info { padding:1.1rem 1.25rem 1.4rem; display:flex; flex-direction:column; gap:.3rem; }
+.swatch-name { font-size:var(--fs-sm); font-weight:500; }
+.swatch-hex { font-size:var(--fs-xs); font-weight:400; letter-spacing:.06em; color:var(--ink-muted); text-transform:uppercase; font-variant-numeric:tabular-nums; }
+.swatch-use { font-size:var(--fs-xs); font-weight:300; color:var(--ink-faint); line-height:1.5; }
+.ratio-row { display:flex; flex-wrap:wrap; gap:.75rem; margin-top:1.75rem; }
+.ratio { display:inline-flex; align-items:center; gap:.6em; font-size:var(--fs-xs); padding:.55em .9em; border-radius:2em; border:1px solid var(--border-md); }
+.ratio b { font-weight:600; padding:.15em .5em; border-radius:4px; }
+
+.type-grid { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:3rem 5vw; align-items:start; }
+.type-card { background:#181818; color:#fff; border-radius:var(--radius); padding:clamp(1.75rem,3vw,3rem); display:flex; flex-direction:column; gap:1.5rem; font-family:'Inter',system-ui,sans-serif; }
+.type-aa { font-size:clamp(6rem,12vw,10rem); font-weight:600; letter-spacing:-0.05em; line-height:.9; }
+.type-fam { font-size:var(--fs-lg); font-weight:500; letter-spacing:-0.02em; }
+.type-glyphs { font-size:var(--fs-sm); font-weight:300; opacity:.6; line-height:1.7; word-break:break-all; }
+.type-weights { display:flex; gap:1.25rem; flex-wrap:wrap; font-size:var(--fs-sm); }
+.type-weights span { opacity:.85; }
+.type-scale { display:flex; flex-direction:column; }
+.type-row { display:grid; grid-template-columns:7.5em 1fr; gap:1rem 2rem; align-items:baseline; padding:1.25rem 0; border-bottom:1px solid var(--border); font-family:'Inter',system-ui,sans-serif; }
+.type-row:first-child { border-top:1px solid var(--border); }
+.type-meta { font-family:var(--font); font-size:var(--fs-xs); font-weight:300; color:var(--ink-faint); line-height:1.5; }
+.type-meta b { display:block; color:var(--ink); font-weight:500; }
+
+.sm { display:flex; flex-direction:column; align-items:center; gap:0; }
+.sm-node { background:var(--surface); border:1px solid var(--border-md); border-radius:var(--radius); padding:.8rem 1.25rem; font-size:var(--fs-sm); font-weight:500; text-align:center; position:relative; }
+.sm-node small { display:block; font-size:var(--fs-xs); font-weight:300; color:var(--ink-muted); margin-top:.2em; }
+.sm-node.is-root { background:#181818; color:#fff; border-color:#181818; padding:1rem 2.25rem; }
+.sm-node.is-root small { color:rgba(255,255,255,.55); }
+.sm-node.is-cta { background:#2074FB; border-color:#2074FB; color:#fff; }
+.sm-node.is-cta small { color:rgba(255,255,255,.8); }
+.sm-line-v { width:1px; height:2rem; background:var(--border-md); }
+.sm-row { display:flex; flex-wrap:wrap; justify-content:center; gap:.75rem; position:relative; padding-top:2rem; }
+.sm-row::before { content:''; position:absolute; top:0; left:calc(var(--edge,6%)); right:calc(var(--edge,6%)); height:1px; background:var(--border-md); }
+.sm-row > .sm-col { position:relative; display:flex; flex-direction:column; align-items:center; }
+.sm-row > .sm-col::before { content:''; position:absolute; top:-2rem; height:2rem; width:1px; background:var(--border-md); }
+.sm-label { font-size:var(--fs-xs); font-weight:400; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-faint); margin:2rem 0 .9rem; }
+.sm-flow { display:flex; flex-wrap:wrap; gap:.6rem; justify-content:center; max-width:60rem; }
+.sm-flow .sm-node { padding:.7rem 1rem; }
+.sm-flow .sm-step { font-size:var(--fs-xs); color:var(--accent); display:block; margin-bottom:.15em; font-weight:400; }
+@media (max-width:900px){ .type-grid{grid-template-columns:1fr;} .type-row{grid-template-columns:1fr;} .sm-row::before,.sm-row>.sm-col::before{display:none;} .sm-row{padding-top:.75rem;} }
+/* ═══ GRAPHIC DESIGN PAGE ═══ */
+.gd-grid { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); gap:clamp(2rem,5vw,6rem); align-items:start; }
+.gd-grid.is-flip { grid-template-columns:minmax(0,6fr) minmax(0,5fr); }
+.gd-grid.is-flip .gd-copy { order:2; }
+.gd-copy { position:sticky; top:7rem; display:flex; flex-direction:column; gap:1.25rem; }
+.gd-copy h2 { font-size:var(--fs-xl); font-weight:600; letter-spacing:-0.03em; line-height:1.02; }
+.gd-copy p { font-size:var(--fs-sm); color:var(--ink-muted); font-weight:300; line-height:1.7; max-width:46ch; }
+.gd-tags { display:flex; flex-wrap:wrap; gap:.5rem; }
+.gd-tag { font-size:var(--fs-xs); padding:.3em .75em; border-radius:2em; background:var(--border); color:var(--ink-muted); }
+.gd-tag.is-ai { background:var(--accent-lt); color:var(--accent); }
+.gd-points { display:flex; flex-direction:column; gap:.6rem; margin-top:.5rem; }
+.gd-points .obs-item { color:var(--ink-muted); }
+.gd-shot { border-radius:var(--radius); overflow:hidden; border:1px solid var(--border); background:#fff; box-shadow:0 18px 50px rgba(0,0,0,.08); }
+.gd-shot img { width:100%; height:auto; }
+.gd-shot.is-narrow { max-width:520px; margin-inline:auto; }
+.gd-cap { font-size:var(--fs-xs); color:var(--ink-faint); margin-top:.9rem; letter-spacing:.02em; }
+
+/* animated mailer: frame player (no heavy GIF) */
+.anim-stage { background:#181818; border-radius:var(--radius); padding:clamp(1.5rem,4vw,3.5rem); display:flex; flex-direction:column; align-items:center; gap:1.25rem; }
+.anim-frame { width:min(100%,340px); border-radius:14px; overflow:hidden; background:#fff; box-shadow:0 30px 80px rgba(0,0,0,.5); aspect-ratio:600/1011; }
+.anim-frame canvas { width:100%; height:100%; display:block; }
+.anim-hint { font-size:var(--fs-xs); color:rgba(255,255,255,.45); letter-spacing:.04em; }
+.anim-btn { appearance:none; border:1px solid rgba(255,255,255,.25); background:transparent; color:#fff; font:inherit; font-size:var(--fs-xs); padding:.5em 1.1em; border-radius:2em; cursor:pointer; transition:background .2s; }
+.anim-btn:hover { background:rgba(255,255,255,.12); }
+.compare-pair { display:grid; grid-template-columns:1fr 1fr; gap:1.25rem; margin-top:2rem; }
+.compare-pair figure { margin:0; }
+.compare-pair .tag { display:inline-block; font-size:var(--fs-xs); margin-bottom:.6rem; padding:.25em .7em; border-radius:2em; background:var(--border); color:var(--ink-muted); }
+
+/* Outlook-style mail window */
+.mail { background:#fff; border:1px solid var(--border-md); border-radius:10px; overflow:hidden; box-shadow:0 30px 80px rgba(0,0,0,.12); font-family:'Segoe UI','Outfit',system-ui,sans-serif; color:#242424; }
+.mail-bar { display:flex; align-items:center; gap:.6rem; padding:.55rem .9rem; background:#0f6cbd; color:#fff; font-size:.8rem; }
+.mail-dots { display:flex; gap:.35rem; margin-right:.5rem; }
+.mail-dots i { width:10px; height:10px; border-radius:50%; background:rgba(255,255,255,.55); }
+.mail-search { flex:1; max-width:340px; background:rgba(255,255,255,.2); border-radius:4px; padding:.3rem .7rem; font-size:.78rem; }
+.mail-tools { display:flex; gap:1.1rem; padding:.55rem 1rem; border-bottom:1px solid #e6e6e6; font-size:.78rem; color:#444; flex-wrap:wrap; }
+.mail-tools b { font-weight:600; color:#0f6cbd; }
+.mail-body { display:grid; grid-template-columns:190px 280px minmax(0,1fr); min-height:640px; }
+.mail-folders { background:#f5f5f5; border-right:1px solid #e6e6e6; padding:.8rem .5rem; font-size:.82rem; display:flex; flex-direction:column; gap:.15rem; }
+.mail-folders div { padding:.45rem .7rem; border-radius:4px; display:flex; justify-content:space-between; }
+.mail-folders .on { background:#dbeafe; font-weight:600; }
+.mail-list { border-right:1px solid #e6e6e6; overflow:hidden; }
+.mail-item { padding:.8rem 1rem; border-bottom:1px solid #f0f0f0; font-size:.8rem; line-height:1.4; }
+.mail-item b { display:block; font-size:.84rem; }
+.mail-item span { color:#666; display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.mail-item.on { background:#eef5ff; border-left:3px solid #0f6cbd; padding-left:calc(1rem - 3px); }
+.mail-read { padding:1.1rem 1.4rem 1.6rem; background:#fff; min-width:0; }
+.mail-subject { font-size:1.15rem; font-weight:600; margin-bottom:.9rem; }
+.mail-from { display:flex; align-items:center; gap:.8rem; font-size:.8rem; margin-bottom:1.2rem; }
+.mail-av { width:36px; height:36px; border-radius:50%; background:#0f6cbd; color:#fff; display:grid; place-items:center; font-weight:600; font-size:.78rem; flex:none; }
+.mail-from small { color:#777; display:block; }
+.mail-msg { max-width:640px; margin-inline:auto; border:1px solid #ececec; }
+.mail-msg img { width:100%; display:block; }
+.mail-text { padding:1.4rem 1.6rem; font-size:.88rem; line-height:1.65; color:#333; }
+.mail-text p { color:#333; font-weight:400; margin-bottom:.8rem; }
+.mail-text .btn { display:inline-block; background:#0b3fa8; color:#fff; padding:.6em 1.3em; border-radius:4px; font-size:.82rem; margin-top:.3rem; }
+.mail-note { display:flex; gap:.6rem; flex-wrap:wrap; margin-top:1.25rem; }
+@media (max-width:1100px){ .mail-body{grid-template-columns:1fr;} .mail-folders,.mail-list{display:none;} }
+
+/* long mailer viewer */
+.mailer-view { overflow:hidden; border-radius:var(--radius); border:1px solid var(--border); background:#fff; box-shadow:0 18px 50px rgba(0,0,0,.08); }
+.mailer-view img { width:100%; height:auto; display:block; }
+.palette { display:flex; flex-wrap:wrap; gap:.6rem; margin-top:.5rem; }
+.palette span { display:inline-flex; align-items:center; gap:.5em; font-size:var(--fs-xs); color:var(--ink-muted); }
+.palette i { width:18px; height:18px; border-radius:50%; border:1px solid rgba(0,0,0,.12); display:inline-block; }
+@media (max-width:900px){ .gd-grid,.gd-grid.is-flip{grid-template-columns:1fr;} .gd-grid.is-flip .gd-copy{order:0;} .gd-copy{position:static;} .compare-pair{grid-template-columns:1fr;} }
+/* tighter, even spacing between sections; neighbours on the same background share one gap */
+.section { padding-top:clamp(2.75rem,6vh,4rem); padding-bottom:clamp(2.75rem,6vh,4rem); }
+.hero { padding-bottom:clamp(2.5rem,5vh,3.5rem); }
+.slider-section { padding-top:clamp(2.75rem,6vh,4rem); padding-bottom:clamp(2.75rem,6vh,4rem); }
+.hero + .section--white, .section--white + .section--white, .section--tinted + .section--tinted { padding-top:0; }
+.section > :last-child { margin-bottom:0; }
+/* legibility */
+.sm-leaf { font-size: .75rem; }
+.scroll-hint { font-size: .72rem; }
+</style>
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="nav-logo">Alan <span>Thomas</span></div>
+  <a class="nav-back" href="../index.html">← Selected Works</a>
+</nav>
+
+<main class="page">
+
+  <!-- 1. HERO -->
+  <section class="hero">
+    <div class="eyebrow">Graphic Design · Email &amp; Event Design</div>
+    <h1 class="hero-title">Graphic Design <em>Projects</em></h1>
+    <p class="hero-desc">
+      A set of campaign and event pieces for dbrz.ai — an AI-generated poster, an animated mailer, a full email system built for the inbox, and a stage design that lives across digital and print.
+    </p>
+    <div class="meta-grid">
+      <div class="meta-item"><span class="meta-label">Role</span><span class="meta-value">Graphic Designer</span></div>
+      <div class="meta-item"><span class="meta-label">Type</span><span class="meta-value">Campaign, Email &amp; Event Design</span></div>
+      <div class="meta-item"><span class="meta-label">Deliverables</span><span class="meta-value">Poster, Animated Mailer, Email Header &amp; Footer, Long Mailer, Stage Design</span></div>
+      <div class="meta-item"><span class="meta-label">Medium</span><span class="meta-value">Digital &amp; Print</span></div>
+    </div>
+  </section>
+
+  <!-- 2. AI POSTER -->
+  <section class="section section--tinted" id="ai-poster">
+    <div class="eyebrow">01 · AI Poster</div>
+    <div class="gd-grid">
+      <div class="gd-copy">
+        <div class="gd-tags"><span class="gd-tag is-ai">Fully AI-generated</span><span class="gd-tag">Poster</span><span class="gd-tag">Social &amp; Mail</span></div>
+        <h2>The DBiz Band's — a poster made entirely with AI</h2>
+        <p>A naming call-out for the internal band. The whole artwork — the 3D lettering, the instruments and the lighting — was generated with AI, then art-directed into a single, readable poster.</p>
+        <div class="gd-points">
+          <div class="obs-item">Headline is built from the objects it talks about: drums, a rack amp and mixing faders form the letters</div>
+          <div class="obs-item">One saturated blue field keeps the cream and gold type and the instruments in focus</div>
+          <div class="obs-item">Clear reading order: promise → hero lettering → ask → call-to-action pill</div>
+          <div class="obs-item">Blurred floating notes add depth without competing with the message</div>
+        </div>
+        <div class="palette"><span><i style="background:#1d4fa8"></i>Stage blue</span><span><i style="background:#e8cfae"></i>Cream</span><span><i style="background:#d9a15a"></i>Brass gold</span><span><i style="background:#0b2a63"></i>Navy CTA</span></div>
+      </div>
+      <div>
+        <div class="gd-shot is-narrow"><img src="graphic-design/img/ai-poster.jpg?v=3" alt="The DBiz Band's poster" loading="lazy"></div>
+        <p class="gd-cap">Poster · portrait · AI-generated artwork</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. ANIMATED MAILER -->
+  <section class="section section--white" id="gif-mailer">
+    <div class="eyebrow">02 · Animated Mailer</div>
+    <div class="gd-grid is-flip">
+      <div class="gd-copy">
+        <div class="gd-tags"><span class="gd-tag">Animated</span><span class="gd-tag">Email</span></div>
+        <h2>Share a moving poster, not a static one</h2>
+        <p>Instead of attaching a flat image, this football tournament sign-up poster is sent as a short looping animation. It plays straight in the inbox, so the message gets noticed before the reader has scrolled or clicked.</p>
+        <div class="gd-points">
+          <div class="obs-item">Motion draws the eye in a crowded inbox — the first frame still carries the full message</div>
+          <div class="obs-item">Short, seamless loop so it never feels like a video to sit through</div>
+          <div class="obs-item">Optimised for email: the original 177&nbsp;MB export is delivered as a light loop (about 9&nbsp;MB here)</div>
+        </div>
+      </div>
+      <div class="anim-stage">
+        <div class="anim-frame"><canvas id="animCanvas" width="600" height="1011" aria-label="Animated mailer preview"></canvas></div>
+        <button class="anim-btn" id="animToggle" type="button">Pause</button>
+        <p class="anim-hint">Loops automatically · 25 fps</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. HEADER & FOOTER IN OUTLOOK -->
+  <section class="section section--tinted" id="header-footer">
+    <div class="eyebrow">03 · Email Header &amp; Footer</div>
+    <div class="ds-head" style="display:flex;flex-direction:column;gap:1rem;margin-bottom:2.5rem">
+      <h2 style="font-size:var(--fs-xl);font-weight:600;letter-spacing:-0.03em;line-height:1">Designed for the inbox,<br>shown in the inbox</h2>
+      <p style="color:var(--ink-muted);max-width:60ch;font-size:var(--fs-sm)">The header sets the occasion and the footer gives the practical details and the RSVP. Between them sits the message copy, so the template works for any event. Here they are in an Outlook-style reading pane (sample text).</p>
+    </div>
+
+    <div class="mail">
+      <div class="mail-bar"><div class="mail-dots"><i></i><i></i><i></i></div><strong>Outlook</strong><div class="mail-search">Search mail</div></div>
+      <div class="mail-tools"><span><b>New mail</b></span><span>Delete</span><span>Archive</span><span>Reply</span><span>Reply all</span><span>Forward</span><span>Mark as unread</span></div>
+      <div class="mail-body">
+        <div class="mail-folders">
+          <div class="on"><span>Inbox</span><span>3</span></div><div><span>Drafts</span></div><div><span>Sent Items</span></div><div><span>Archive</span></div><div><span>Deleted Items</span></div>
+        </div>
+        <div class="mail-list">
+          <div class="mail-item on"><b>dbrz.ai Events</b><b style="font-weight:500">You're invited: Executive AI Ideation Roundtable</b><span>Wednesday 09 September, 8:30 AM – 12:00 PM AEST…</span></div>
+          <div class="mail-item"><b>Calendar</b><span>Reminder: Roundtable prep call</span></div>
+          <div class="mail-item"><b>Microsoft Events</b><span>Venue access and arrival details</span></div>
+          <div class="mail-item"><b>dbrz.ai Team</b><span>Weekly digest</span></div>
+        </div>
+        <div class="mail-read">
+          <div class="mail-subject">You're invited: Executive AI Ideation Roundtable</div>
+          <div class="mail-from"><div class="mail-av">DE</div><div><strong>dbrz.ai Events</strong> &lt;events@dbrz.ai&gt;<small>To: Guest · Wed 09/09 · 8:30 AM</small></div></div>
+          <div class="mail-msg">
+            <img src="graphic-design/img/mailer-header.jpg?v=3" alt="Email header: Executive AI Ideation Roundtable" loading="lazy">
+            <div class="mail-text">
+              <p>Dear Guest,</p>
+              <p>Join senior leaders for a focused morning on putting AI to work in the business — practical ideas, an open conversation and time to connect with peers.</p>
+              <p>Seats at the table are limited, so please confirm your attendance below.</p>
+              <span class="btn">RSVP now</span>
+            </div>
+            <img src="graphic-design/img/mailer-footer.jpg?v=3" alt="Email footer: venue, date and RSVP" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="compare-pair">
+      <figure><span class="tag">Header</span><div class="gd-shot"><img src="graphic-design/img/mailer-header.jpg?v=3" alt="Header mailer" loading="lazy"></div><p class="gd-cap">Dark, premium boardroom scene — sets the tone and states the title, date and sponsor.</p></figure>
+      <figure><span class="tag">Footer</span><div class="gd-shot"><img src="graphic-design/img/mailer-footer.jpg?v=3" alt="Footer mailer" loading="lazy"></div><p class="gd-cap">Bright venue photo with a clear date / time / place bar and a single RSVP button.</p></figure>
+    </div>
+    <div class="gd-points" style="margin-top:2rem;max-width:60ch">
+      <div class="obs-item">Dark header and light footer give the email a clear start and end around the copy</div>
+      <div class="obs-item">Sponsor and brand are present at both ends without crowding the message</div>
+      <div class="obs-item">One call to action — RSVP — repeated in copy and footer</div>
+    </div>
+  </section>
+
+  <!-- 5. LONG MAILER -->
+  <section class="section section--white" id="mailer">
+    <div class="eyebrow">04 · Full Mailer</div>
+    <div class="gd-grid is-flip">
+      <div class="gd-copy">
+        <div class="gd-tags"><span class="gd-tag">Email</span><span class="gd-tag">Workshop invitation</span></div>
+        <h2>"Do more with the same" — a workshop invitation</h2>
+        <p>A single-column mailer for a client workshop. It moves from a bold promise, to why it matters, to the practical details, to the agenda — in the order a reader decides whether to attend.</p>
+        <div class="gd-points">
+          <div class="obs-item"><strong>Hero:</strong> big condensed headline wrapped around a partnership handshake</div>
+          <div class="obs-item"><strong>Intro:</strong> a two-tone headline and a short paragraph that states the value</div>
+          <div class="obs-item"><strong>Details card:</strong> date, time and location pulled into one rounded panel over the venue photo</div>
+          <div class="obs-item"><strong>Agenda:</strong> a tilted card with a script heading and a clear dotted timeline</div>
+        </div>
+        <div class="palette"><span><i style="background:#1a6bff"></i>Blue</span><span><i style="background:#ffffff"></i>White</span><span><i style="background:#0f1a2e"></i>Ink</span></div>
+      </div>
+      <div>
+        <div class="mailer-view"><img src="graphic-design/img/mailer-full.jpg?v=3" alt="Full mailer design" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. AARAV STAGE -->
+  <section class="section section--tinted" id="stage">
+    <div class="eyebrow">05 · Stage Design</div>
+    <div class="ds-head" style="display:flex;flex-direction:column;gap:1rem;margin-bottom:2.5rem">
+      <h2 style="font-size:var(--fs-xl);font-weight:600;letter-spacing:-0.03em;line-height:1">Aarav — one design language,<br>digital and print</h2>
+      <p style="color:var(--ink-muted);max-width:62ch;font-size:var(--fs-sm)">The stage for the Aarav event was designed as one system. The same artwork runs on the LED screen and on the printed backdrops, so what the audience sees on screen and what surrounds the stage feel like one piece.</p>
+    </div>
+    <div class="gd-shot"><img src="graphic-design/img/aarav-stage.png?v=3" alt="Aarav stage design" loading="lazy"></div>
+    <div class="improvements-grid" style="margin-top:2rem">
+      <div class="improvement-card"><div class="improvement-num">Digital</div><h3>LED screen content</h3><p>The central screen carries the event mark framed by gold line-art lotus flowers, designed to stay legible from the back of the room.</p></div>
+      <div class="improvement-card"><div class="improvement-num">Print</div><h3>Printed pylons &amp; backdrops</h3><p>Tall side panels in the same red-to-orange gradient with fine gold mandala patterns and the dbrz.ai brand mark.</p></div>
+      <div class="improvement-card"><div class="improvement-num">Colour</div><h3>Warm festive palette</h3><p>Deep red, saffron and antique gold — echoed by the red stage carpet — read as celebratory and premium under stage lighting.</p></div>
+      <div class="improvement-card"><div class="improvement-num">Detail</div><h3>Set dressing</h3><p>Traditional brass lamp, jasmine garlands and hanging flowers on the stage edge tie the design to the occasion and the setting.</p></div>
+    </div>
+  </section>
+
+</main>
+
+<div class="proj-nav">
+  <a class="proj-nav-link" href="../index.html">← All Projects</a>
+  <span class="proj-nav-center">Graphic Design Projects</span>
+  <a class="proj-nav-link" href="logo-design.html">Next project →</a>
+</div>
+
+<script>
+/* Animated mailer: plays the 122 frames at the original 25 fps (replaces the 177 MB GIF) */
+(function () {
+  const N = 122, FPS = 25;
+  const cv = document.getElementById('animCanvas'), ctx = cv.getContext('2d');
+  const btn = document.getElementById('animToggle');
+  const imgs = new Array(N);
+  let loaded = 0, playing = true, t0 = null, started = false, last = -1;
+  const src = (i) => 'graphic-design/img/anim/f' + String(i).padStart(3, '0') + '.jpg';
+  function load(i) { const im = new Image(); im.onload = () => { loaded++; if (i === 0) ctx.drawImage(im, 0, 0, cv.width, cv.height); }; im.src = src(i); imgs[i] = im; }
+  function loadAll() { if (started) return; started = true; for (let i = 0; i < N; i++) load(i); requestAnimationFrame(tick); }
+  function tick(now) {
+    if (playing && loaded >= N * 0.35) {
+      if (t0 === null) t0 = now;
+      const i = Math.floor((now - t0) / (1000 / FPS)) % N;
+      if (i !== last && imgs[i] && imgs[i].complete) { ctx.drawImage(imgs[i], 0, 0, cv.width, cv.height); last = i; }
+    } else if (!playing) { t0 = null; }
+    requestAnimationFrame(tick);
+  }
+  btn.addEventListener('click', () => { playing = !playing; if (playing && last >= 0) t0 = performance.now() - last * (1000 / FPS); btn.textContent = playing ? 'Pause' : 'Play'; });
+  new IntersectionObserver((e) => { if (e[0].isIntersecting) loadAll(); }, { rootMargin: '600px' }).observe(cv);
+})();
+</script>
+<script src="../js/sfx.js?v=7"></script>
+<script src="../js/cursor.js?v=8"></script>
+</body>
+</html>

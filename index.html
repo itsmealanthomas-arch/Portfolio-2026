@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alan Thomas — UI/UX & Graphic Designer</title>
+  <meta name="description" content="Portfolio of Alan Thomas, a UI/UX and graphic designer: web design, brand identity and campaign work.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Alan Thomas — UI/UX &amp; Graphic Designer">
+  <meta property="og:description" content="Portfolio of Alan Thomas, a UI/UX and graphic designer: web design, brand identity and campaign work.">
+  <meta property="og:image" content="assets/images/hero-final.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=6">
+  <link rel="stylesheet" href="css/sections.css?v=57">
+  <link rel="stylesheet" href="css/scene.css?v=24">
+  <link rel="stylesheet" href="css/bio.css?v=28">
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+  </script>
+  <!-- v8 sections (More Works carousel, footer physics) use these globals -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+</head>
+<body id="top">
+
+<!-- WebGL stage: banner → work carousel -->
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<!-- ───── Banner (pinned; the stage takes over from this frame) ───── -->
+<section class="hero" id="hero" aria-label="Hero banner">
+  <div class="hero__media">
+    <video class="hero__video" id="heroVideo" src="assets/video/hero.mp4" poster="assets/images/hero-final.jpg"
+           autoplay muted playsinline preload="auto" aria-hidden="true"></video>
+    <div class="hero__light" aria-hidden="true"></div>
+  </div>
+
+  <nav class="nav" aria-label="Primary navigation">
+    <span class="nav__logo">At.</span>
+    <button class="nav__hamburger" aria-label="Open menu" type="button" id="navHamburger">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav__menu" id="navMenu" role="menu" aria-hidden="true">
+      <button class="nav__menu-link" role="menuitem" data-target="sw-scroll-wrapper">Selected Works</button>
+      <button class="nav__menu-link" role="menuitem" data-target="about-scroll-wrapper">About Me</button>
+      <button class="nav__menu-link" role="menuitem" data-target="mw-scroll-wrapper">More Works</button>
+      <button class="nav__menu-link" role="menuitem" data-target="portfolioFooter">Contact</button>
+    </div>
+  </nav>
+
+  <div class="hero__bottom">
+    <div class="hero__name" id="heroName" aria-label="Alan Thomas">
+      <div class="hero__role">
+        <span class="hero__role-text">UI/UX &amp; Graphic Designer.</span>
+      </div>
+      <span class="hero__name-word" id="nameAlan"></span>
+      <span class="hero__name-word" id="nameThomas"></span>
+    </div>
+  </div>
+</section>
+
+<!-- ───── HUD: selected work ───── -->
+<aside class="hud hud--works" aria-label="Selected work">
+  <div class="hud-works__list">
+    <h2 class="hud-works__heading"></h2>
+    <ol class="hud-works__items">
+      <li data-i="1"><span class="hud-dot"></span>[01] Florida Roofing</li>
+      <li data-i="2"><span class="hud-dot"></span>[02] Realtor Website</li>
+      <li data-i="3"><span class="hud-dot"></span>[03] Luxury Real Estate</li>
+      <li data-i="4"><span class="hud-dot"></span>[04] Graphic Design</li>
+      <li data-i="5"><span class="hud-dot"></span>[05] Logo &amp; Brand Identity</li>
+    </ol>
+    <div class="hud-works__detail" aria-live="polite">
+      <p class="hud-works__title"></p>
+      <p class="hud-works__cat"></p>
+    </div>
+  </div>
+  <div class="hud-works__hint"><span class="hud-blink"></span>Scroll</div>
+</aside>
+
+<!-- Scroll length of the banner → selected-works stage (height set by scene.js) -->
+<div class="scroll-track" id="sw-scroll-wrapper" aria-hidden="true"></div>
+
+<!-- ───── Everything below scrolls over the stage ───── -->
+<main class="after">
+
+<!-- ABOUT ME -->
+<div id="about-scroll-wrapper">
+<div id="about-section">
+  <div class="about-label">ABOUT ME.</div>
+  <div class="about-section-header">
+    <div class="about-section-label">Profile</div>
+    <div class="about-section-title">About Me</div>
+  </div>
+  <div class="fade-top"></div>
+  <div class="fade-bottom"></div>
+  <nav class="progress-dots" id="progressDots" aria-label="Section progress"></nav>
+
+  <div class="scroll-driver" id="scrollDriver">
+    <div class="cylinder-anchor" id="cylinderAnchor">
+      <ul class="cylinder" id="cylinder"></ul>
+    </div>
+  </div>
+
+  <!-- Mobile static layout — visible only on mobile (CSS toggles display) -->
+  <div class="about-mobile-static" id="aboutMobileStatic">
+    <ul class="about-mobile-lines">
+      <li>LEARN</li>
+      <li>SOMETHING</li>
+      <li>NEW,</li>
+      <li>DESIGN</li>
+      <li>SOMETHING</li>
+      <li>NEW,</li>
+      <li>EVERY</li>
+      <li>SINGLE DAY.</li>
+    </ul>
+    <a href="#about" class="about-mobile-btn"><svg class="km-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4M6 4h14v14" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="butt" stroke-linejoin="miter"/></svg><span class="km-text">KNOW MORE</span></a>
+  </div>
+</div>
+</div>
+
+<!-- MORE WORKS -->
+<div id="mw-scroll-wrapper">
+  <div id="more-works-section">
+    <canvas id="mw-canvas"></canvas>
+    <div class="mw-section-header">
+      <div class="mw-section-label">Gallery</div>
+      <div class="mw-section-title">More Works</div>
+    </div>
+    <div id="counter"></div>
+    <div id="label">
+      <span class="num" id="lnum">01</span>
+      <span class="meta">
+        <div class="cat" id="lcat"></div>
+        <div class="title" id="ltitle"></div>
+      </span>
+    </div>
+    <div id="hint">
+      <svg width="10" height="16" viewBox="0 0 10 16" fill="none">
+        <path d="M5 1v10M5 14l-3.5-3.5M5 14l3.5-3.5"
+          stroke="rgba(26,20,16,0.4)" stroke-width="1.5"
+          stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Scroll to explore
+    </div>
+    <div id="loader"><span>Loading works…</span></div>
+    <!-- Back to top removed from More Works; retained in Footer -->
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="portfolio-footer" id="portfolioFooter">
+  <div class="footer-top">
+    <div class="footer-contact-group">
+      <div class="footer-contact-item">
+        <span class="footer-contact-label">Mobile</span>
+        <a href="tel:9207086860" class="footer-contact-value">9207086860</a>
+      </div>
+      <div class="footer-contact-item">
+        <span class="footer-contact-label">Email</span>
+        <a href="mailto:itsmealanthomas@gmail.com" class="footer-contact-value">itsmealanthomas@gmail.com</a>
+      </div>
+    </div>
+    <div class="footer-contact-item">
+      <span class="footer-contact-label">Social Media</span>
+      <div class="footer-social-links">
+        <a href="https://www.behance.net/alanthomas16" target="_blank" rel="noopener">Behance</a>
+        <a href="https://www.instagram.com/alan.to.mas" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.linkedin.com/in/alan-thomas0001" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-divider"></div>
+
+  <div class="footer-body" id="footerBody">
+    <a href="#top" class="back-to-top">Back To Top ↑</a>
+    <div id="physics-layer"></div>
+    <!-- Text is z-index 20 — always on top of badges, never obscured -->
+    <div class="footer-bottom-left" id="footerText">
+      <div class="footer-message" id="footerMessage">
+        <span>Say Hello.</span>
+        <span>Bring The Chaos.</span>
+        <span>I'll Make It Beautiful.</span>
+      </div>
+      <div class="footer-copyright">© 2027 ALAN THOMAS. ALL RIGHTS RESERVED.</div>
+    </div>
+  </div>
+</footer>
+</main>
+
+
+<!-- ABOUT · Know More panel -->
+<div class="bio" id="bio" role="dialog" aria-modal="true" aria-labelledby="bioName" aria-hidden="true">
+  <button class="bio__close" type="button" aria-label="Close"><span>Close</span><i>✕</i></button>
+  <div class="bio__sheet" data-lenis-prevent>
+    <header class="bio__head">
+      <div class="bio__eyebrow">About</div>
+      <h2 class="bio__name" id="bioName">Alan Thomas</h2>
+      <div class="bio__role">UI/UX &amp; Graphic Designer</div>
+    </header>
+
+    <p class="bio__intro">I design user-friendly digital interfaces and engaging visual content: responsive layouts for web and mobile, and graphics built around user needs and business goals.</p>
+
+    <div class="bio__rank">
+      <div class="bio__rank-label">University Rank Holder</div>
+      <h3>Bachelor's in Animation &amp; Graphic Design</h3>
+      <p>Yeldo Mar Baselios College, Kothamangalam — graduated as a proud university rank holder.</p>
+    </div>
+
+    <section class="bio__row">
+      <div class="bio__label">Contact</div>
+      <div class="bio__body bio__links">
+        <a href="mailto:itsmealanthomas@gmail.com">itsmealanthomas@gmail.com</a>
+        <a href="tel:9207086860">9207086860</a>
+        <a href="https://www.behance.net/alanthomas16" target="_blank" rel="noopener">Behance ↗</a>
+      </div>
+    </section>
+
+    <section class="bio__row">
+      <div class="bio__label">Focus</div>
+      <div class="bio__body">
+        <p>UI/UX and graphic design across web, mobile, social and print.</p>
+        <p class="bio__muted">3+ years of professional experience.</p>
+      </div>
+    </section>
+
+    <section class="bio__row">
+      <div class="bio__label">Experience</div>
+      <div class="bio__body">
+        <article class="bio__job">
+          <div class="bio__jobhead"><h3>Associate Digital Designer</h3><span class="bio__date">29 Apr 2025 – Present</span></div>
+          <div class="bio__co">DBiz.ai · Infopark, Kochi, Kerala</div>
+          <p>DBiz.ai is a Singapore-based company that works with clients across the country. I mainly work on DBiz's in-house projects, focusing on creative posters, Figma designs and prototype animations.</p>
+        </article>
+        <article class="bio__job">
+          <div class="bio__jobhead"><h3>UI/UX Designer</h3><span class="bio__date">14 Aug 2023 – 25 Apr 2025</span></div>
+          <div class="bio__co">Maple Tech Space · Infopark, Kochi, Kerala</div>
+          <p>Maple Tech Space is a Canadian company focused on the real estate sector. I designed websites for realtors, and other platforms across the real estate field, for its two major clients:</p>
+          <ul>
+            <li><b>The Canadian Home</b> — an app that helps realtors join brokerage services.</li>
+            <li><b>Agent Roof</b> — helps realtors create affordable, high-quality websites.</li>
+          </ul>
+          <p>Alongside web design, I also created social media posts and advertisements tailored to these clients' branding and promotional needs.</p>
+        </article>
+      </div>
+    </section>
+  </div>
+</div>
+<script src="js/hero.js?v=5"></script>
+<script type="module" src="js/scene.js?v=55"></script>
+<script src="js/about.js?v=44"></script>
+<script src="js/more-works.js?v=47"></script>
+<script src="js/footer.js?v=5"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+<script src="js/smooth.js?v=5"></script>
+<script src="js/textfx.js?v=24"></script>
+<script src="js/headers.js?v=22"></script>
+<script src="js/nav.js?v=44"></script>
+<script src="js/bio.js?v=5"></script>
+<script src="js/herolight.js?v=5"></script>
+<script src="js/herofx.js?v=3"></script>
+<script src="js/sfx.js?v=7"></script>
+<script src="js/cursor.js?v=8"></script>
+</body>
+</html>
