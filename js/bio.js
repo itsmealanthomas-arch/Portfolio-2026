@@ -13,6 +13,7 @@
     inline.className = "bio-inline";
     [...sheet.children].forEach((n) => inline.appendChild(n.cloneNode(true)));
     inline.querySelectorAll("[id]").forEach((n) => n.removeAttribute("id"));
+    inline.querySelector(".bio__links")?.closest(".bio__row").remove();   // no Contact row on phones
     inlineHost.replaceChildren(inline);
   }
 
