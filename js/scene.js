@@ -581,7 +581,7 @@ function frame() {
     let alpha = 1 - smooth(1.35, 1.9, Math.abs(theta));
 
     if (i === 0) {                     // the banner
-      w = lerp(W, cardW, eh); h = lerp(H, cardH, eh);
+      w = lerp(W + 4, cardW, eh); h = lerp(H + 4, cardH, eh);   /* +4: keeps the soft card edge off screen at rest */
       fxi = eh; k = CARD_K * eh; rad = CARD_RADIUS * eh; fish = CARD_FISH * eh; shadow = eh;
     } else {
       alpha *= smooth(0.05, 0.45, eh);
@@ -674,7 +674,12 @@ function frame() {
 
 function updateDom(eh, c, ta) {
   // hand the banner over to WebGL as soon as the transition starts
-  heroMedia.classList.toggle("is-handed-off", eh > 0.0005);
+  // One renderer for the banner: once the WebGL copy of the video exists, show that from the very top,
+  // so nothing swaps (and no colour shifts) when scrolling starts. Only the cursor light stays in the DOM and fades out.
+  const oneCopy = !!screens[0].uniforms.uTex.value && Math.abs(renderer.domElement.clientHeight - H) < 2;
+  heroMedia.classList.toggle("gl-banner", oneCopy);
+  heroMedia.classList.toggle("is-handed-off", !oneCopy && eh > 0.0005);
+  heroMedia.style.opacity = oneCopy ? (1 - smooth(0, 0.08, eh)).toFixed(3) : "";
   heroContent.style.opacity = (1 - clamp(eh * 3.2)).toFixed(3);
   document.body.classList.toggle("is-light", eh > 0.45);
 

@@ -377,3 +377,11 @@ body.is-light .nav {
 
 /* tablet and phone widths: no "See the work" cursor badge */
 @media (max-width: 1024px) { .cursor-badge { display: none !important; } }
+
+/* Banner drawn by WebGL from the start: hide the DOM video and its backdrop, keep the hover effects. */
+.hero__media.gl-banner { background: none; }
+.hero__media.gl-banner .hero__video { opacity: 0; }
+.hero__media.gl-banner .hero__light,
+.hero__media.gl-banner .hero__light::after { mix-blend-mode: normal; }
+.hero__media.gl-banner .hero__light { background: radial-gradient(circle 420px at var(--lx) var(--ly), rgba(255,244,222,.16) 0%, rgba(255,214,150,.07) 38%, rgba(255,200,120,0) 72%); }
+.hero__media.gl-banner .hero__light::after { background: radial-gradient(circle 260px at var(--lx) var(--ly), rgba(255,236,200,.08), rgba(255,236,200,0) 70%); }
