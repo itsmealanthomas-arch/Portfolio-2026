@@ -285,6 +285,7 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => draw
 const geo = new THREE.PlaneGeometry(1, 1, 48, 48);
 const loader = new THREE.TextureLoader();
 const videoSyncs = [];
+let thumbsLoaded = 0;
 const screens = ITEMS.map((item, i) => {
   const uniforms = {
     uTex: { value: null },
@@ -352,6 +353,7 @@ const screens = ITEMS.map((item, i) => {
       tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
       uniforms.uImgAspect.value = tex.image.width / tex.image.height;
       uniforms.uTex.value = tex;
+      if (++thumbsLoaded === ITEMS.filter((it) => it.src && !it.video && !it.about).length) window.dispatchEvent(new Event("thumbs-ready"));
     });
   }
   return { mesh, uniforms };

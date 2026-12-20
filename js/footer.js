@@ -187,6 +187,7 @@ const ICONS = [
 
       // Single logo per badge
       const img = document.createElement('img');
+      img.loading  = 'lazy';                   // footer is far down: don't compete with the top of the page
       img.src      = ICONS[i].src;
       img.alt      = ICONS[i].name;
       img.draggable = false;

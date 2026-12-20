@@ -58,7 +58,13 @@ let   loadedCount = 0;
 
 const loaderEl = document.getElementById('loader');
 
-WORKS.forEach((w, i) => {
+/* The gallery is ~9 MB and sits far down the page: it waits until Selected Works has its
+   thumbnails (or the visitor gets close), so it never competes with them. */
+let galleryStarted = false;
+function loadGallery() {
+  if (galleryStarted) return;
+  galleryStarted = true;
+  WORKS.forEach((w, i) => {
   const img = new Image();
   img.onload = () => {
     imgs[i] = img;
@@ -83,7 +89,16 @@ WORKS.forEach((w, i) => {
   // light copies (≈1500px, ~9 MB total instead of ~100 MB): far faster to decode and draw
   img.decoding = 'async';
   img.src = w.src.replace('more-works/', 'more-works-opt/').replace(/\.png$/i, '.jpg');
-});
+  });
+}
+window.addEventListener('thumbs-ready', loadGallery, { once: true });
+setTimeout(loadGallery, 12000);
+(function () {
+  const wrap = document.getElementById('mw-scroll-wrapper');
+  if (!wrap || !('IntersectionObserver' in window)) { loadGallery(); return; }
+  new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) loadGallery(); },
+    { rootMargin: '200% 0px' }).observe(wrap);
+})();
 
 /* ══════════════════════════════════════════════════════════
    DOF BLUR CACHE
