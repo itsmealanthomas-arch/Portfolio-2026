@@ -2,7 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-wLDMMViBdf0GZgr2ZzUH9kpGDlt0kUWZr+rKyLwcfVo=' 'sha256-iDPPHkoIw/s1OBGGw/sAVwhpQ9/NepW9zYScVlerv0Y='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="js/guard.js"></script>
   <title>Alan Thomas — UI/UX & Graphic Designer</title>
   <meta name="description" content="Portfolio of Alan Thomas, a UI/UX and graphic designer: web design, brand identity and campaign work.">
   <meta property="og:type" content="website">
@@ -10,6 +12,20 @@
   <meta property="og:description" content="Portfolio of Alan Thomas, a UI/UX and graphic designer: web design, brand identity and campaign work.">
   <meta property="og:image" content="https://meetalan.in/assets/images/hero-final.jpg">
   <meta name="twitter:card" content="summary_large_image">
+  <!-- seo:start -->
+  <link rel="canonical" href="https://meetalan.in/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#111111">
+  <meta name="author" content="Alan Thomas">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta property="og:url" content="https://meetalan.in/">
+  <meta property="og:site_name" content="Alan Thomas">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:title" content="Alan Thomas — UI/UX & Graphic Designer">
+  <meta name="twitter:description" content="Portfolio of Alan Thomas, a UI/UX and graphic designer: web design, brand identity and campaign work.">
+  <meta name="twitter:image" content="https://meetalan.in/assets/images/hero-final.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://meetalan.in/#website","url":"https://meetalan.in/","name":"Alan Thomas — Portfolio","inLanguage":"en","publisher":{"@id":"https://meetalan.in/#person"}},{"@type":"Person","@id":"https://meetalan.in/#person","name":"Alan Thomas","url":"https://meetalan.in/","image":"https://meetalan.in/assets/images/hero-final.jpg","jobTitle":"UI/UX & Graphic Designer","description":"Portfolio of Alan Thomas, a UI/UX and graphic designer: web design, brand identity and campaign work.","sameAs":["https://www.behance.net/alanthomas16","https://www.instagram.com/alan.to.mas","https://www.linkedin.com/in/alan-thomas0001"]}]}</script>
+  <!-- seo:end -->
   <!-- Loading screen: white, "Alan Thomas" fills from grey to black as the site really loads (once per visit) -->
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/Geist-Variable.woff2" crossorigin>
   <style>
@@ -67,18 +83,19 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=7">
+  <link rel="stylesheet" href="css/style.css?v=8">
   <link rel="stylesheet" href="css/sections.css?v=59">
   <link rel="stylesheet" href="css/scene.css?v=26">
   <link rel="stylesheet" href="css/bio.css?v=29">
   <script type="importmap">
-    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+    { "imports": { "three": "./assets/vendor/three.module.js" } }
   </script>
   <!-- v8 sections (More Works carousel, footer physics) use these globals -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+  <script src="assets/vendor/three.min.js"></script>
+  <script src="assets/vendor/matter.min.js"></script>
 </head>
 <body id="top">
+<h1 class="sr-only">Alan Thomas — UI/UX &amp; Graphic Designer</h1>
 
 <!-- WebGL stage: banner → work carousel -->
 <canvas id="gl" aria-hidden="true"></canvas>
@@ -211,9 +228,9 @@
     <div class="footer-contact-item">
       <span class="footer-contact-label">Social Media</span>
       <div class="footer-social-links">
-        <a href="https://www.behance.net/alanthomas16" target="_blank" rel="noopener">Behance</a>
-        <a href="https://www.instagram.com/alan.to.mas" target="_blank" rel="noopener">Instagram</a>
-        <a href="https://www.linkedin.com/in/alan-thomas0001" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://www.behance.net/alanthomas16" target="_blank" rel="noopener noreferrer">Behance</a>
+        <a href="https://www.instagram.com/alan.to.mas" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://www.linkedin.com/in/alan-thomas0001" target="_blank" rel="noopener noreferrer">LinkedIn</a>
       </div>
     </div>
   </div>
@@ -260,7 +277,7 @@
       <div class="bio__body bio__links">
         <a href="mailto:itsmealanthomas@gmail.com">itsmealanthomas@gmail.com</a>
         <a href="tel:9207086860">9207086860</a>
-        <a href="https://www.behance.net/alanthomas16" target="_blank" rel="noopener">Behance ↗</a>
+        <a href="https://www.behance.net/alanthomas16" target="_blank" rel="noopener noreferrer">Behance ↗</a>
       </div>
     </section>
 
@@ -299,7 +316,7 @@
 <script src="js/about.js?v=44"></script>
 <script src="js/more-works.js?v=48"></script>
 <script src="js/footer.js?v=6"></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+<script src="assets/vendor/lenis.min.js"></script>
 <script src="js/smooth.js?v=5"></script>
 <script src="js/textfx.js?v=24"></script>
 <script src="js/headers.js?v=22"></script>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'self'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#E03200">
+  <title>Page not found | Alan Thomas</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/Geist-Variable.woff2" crossorigin>
+  <style>
+    @font-face { font-family: "Geist"; src: url("/assets/fonts/Geist-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center;
+      font-family: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif; color: #fff; text-align: center;
+      background: radial-gradient(ellipse 80% 70% at 50% 25%, #FFB800 0%, #FF8C00 28%, #FF5500 55%, #E03200 80%, #9E2000 100%);
+      background-size: 140% 140%; animation: drift 14s ease-in-out infinite alternate;
+    }
+    @keyframes drift { from { background-position: 30% 20%; } to { background-position: 70% 80%; } }
+
+    .bar { position: fixed; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; padding: 18px clamp(18px, 3vw, 40px);
+      font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.85); z-index: 3; }
+    .bar a { color: inherit; text-decoration: none; font-weight: 700; letter-spacing: -.02em; text-transform: none; font-size: 18px; }
+
+    .big { position: absolute; inset: 0; display: flex; align-items: flex-start; justify-content: center; z-index: 1; pointer-events: none; user-select: none; }
+    .big span {
+      display: block; font-weight: 800; letter-spacing: -.06em; line-height: .8;
+      font-size: clamp(120px, 50vw, 780px); margin-top: clamp(70px, 9vh, 110px);
+      color: transparent; background: linear-gradient(180deg, rgba(20,20,20,.88) 0%, rgba(40,40,40,.7) 38%, rgba(255,90,0,0) 78%);
+      -webkit-background-clip: text; background-clip: text;
+      opacity: 0; transform: translateY(40px); animation: rise 1.1s cubic-bezier(.2,.8,.2,1) .1s forwards, bob 7s ease-in-out 1.3s infinite alternate;
+    }
+    @keyframes rise { to { opacity: 1; transform: none; } }
+    @keyframes bob { from { transform: translateY(0); } to { transform: translateY(-14px); } }
+
+    main { position: relative; z-index: 2; margin-top: clamp(120px, 24vh, 240px); padding: 0 22px; max-width: 640px; }
+    .tag { font-size: 12px; letter-spacing: .24em; text-transform: uppercase; opacity: .85; margin: 0 0 12px; }
+    h1 { margin: 0; font-size: clamp(36px, 7vw, 84px); line-height: .95; letter-spacing: -.04em; font-weight: 800; text-transform: uppercase; }
+    p.msg { margin: 18px auto 0; max-width: 34ch; font-size: clamp(15px, 1.4vw, 18px); line-height: 1.45; opacity: .92; }
+    .btn { display: inline-block; margin-top: 28px; padding: 14px 30px; border-radius: 999px; background: #fff; color: #111; text-decoration: none;
+      font-weight: 600; font-size: 15px; transition: transform .25s ease, box-shadow .25s ease; }
+    .btn:hover, .btn:focus-visible { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(0,0,0,.28); outline: none; }
+    main > * { opacity: 0; transform: translateY(18px); animation: rise .8s ease forwards; }
+    main > :nth-child(1) { animation-delay: .5s } main > :nth-child(2) { animation-delay: .62s } main > :nth-child(3) { animation-delay: .74s } main > :nth-child(4) { animation-delay: .86s }
+
+    @media (max-width: 600px) { .bar span { display: none; } .big span { font-size: 62vw; } main { margin-top: 18vh; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      body, .big span, main > * { animation: none !important; opacity: 1 !important; transform: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bar"><a href="/">Alan Thomas</a><span>Error 404</span></div>
+  <div class="big" aria-hidden="true"><span>404</span></div>
+  <main>
+    <p class="tag">Error 404</p>
+    <h1>This page wandered off</h1>
+    <p class="msg">The link may be old or mistyped. Nothing is broken, the work is still right where you left it.</p>
+    <a class="btn" href="/">Take me home</a>
+  </main>
+</body>
+</html>
