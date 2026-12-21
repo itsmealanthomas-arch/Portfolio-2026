@@ -353,7 +353,7 @@ const screens = ITEMS.map((item, i) => {
       tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
       uniforms.uImgAspect.value = tex.image.width / tex.image.height;
       uniforms.uTex.value = tex;
-      if (++thumbsLoaded === ITEMS.filter((it) => it.src && !it.video && !it.about).length) window.dispatchEvent(new Event("thumbs-ready"));
+      if (++thumbsLoaded === ITEMS.filter((it) => it.src && !it.video && !it.about).length) window.__thumbsReady = true, window.dispatchEvent(new Event("thumbs-ready"));
     });
   }
   return { mesh, uniforms };

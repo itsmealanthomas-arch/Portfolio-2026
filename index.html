@@ -10,6 +10,54 @@
   <meta property="og:description" content="Portfolio of Alan Thomas, a UI/UX and graphic designer: web design, brand identity and campaign work.">
   <meta property="og:image" content="https://meetalan.in/assets/images/hero-final.jpg">
   <meta name="twitter:card" content="summary_large_image">
+  <!-- Loading screen: white, "Alan Thomas" fills from grey to black as the site really loads (once per visit) -->
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/Geist-Variable.woff2" crossorigin>
+  <style>
+    html.is-loading { overflow: hidden; }
+    html.is-loading::before, html.is-loading::after { position: fixed; z-index: 2147483000; transition: opacity .6s ease; }
+    html.is-loading::before { content: ""; inset: 0; background: #fff; }
+    html.is-loading::after {
+      content: "Alan Thomas"; left: 50%; top: 50%; transform: translate(-50%, -50%);
+      font: 500 clamp(20px, 1.4vw, 28px)/1 "Geist", system-ui, sans-serif; letter-spacing: -.02em; white-space: nowrap;
+      color: transparent; -webkit-background-clip: text; background-clip: text;
+      background-image: linear-gradient(90deg, #000 calc(var(--p, 0) * 1.2% - 20%), #b8b8b8 calc(var(--p, 0) * 1.2%));
+    }
+    html.is-loading.is-leaving::before, html.is-loading.is-leaving::after { opacity: 0; }
+  </style>
+  <script>
+    (function () {
+      var root = document.documentElement, seen = false;
+      try { seen = sessionStorage.getItem("loaderSeen"); sessionStorage.setItem("loaderSeen", "1"); } catch (e) {}
+      if (seen || /[?&]noloader\b/.test(location.search)) return;
+      root.classList.add("is-loading");
+      var start = performance.now(), p = 0, done = false;
+      function target() {
+        var v = document.getElementById("heroVideo"), t = 0;
+        if (document.fonts && document.fonts.status === "loaded") t += 15;
+        if (v && (v.readyState >= 2 || v.error)) t += 30;
+        if (window.__thumbsReady) t += 40;
+        if (document.readyState === "complete") t += 15;
+        return t;
+      }
+      function finish() {
+        if (done) return; done = true;
+        root.style.setProperty("--p", 100);
+        root.classList.add("is-leaving");
+        setTimeout(function () { root.classList.remove("is-loading", "is-leaving"); window.dispatchEvent(new Event("site-ready")); }, 650);
+      }
+      function tick(now) {
+        if (done) return;
+        var el = now - start, t = target();
+        if (el > 5000) t = 100;                                   // never keep anyone waiting
+        p += Math.max((t - p) * 0.1, t > p ? 0.25 : 0);           // ease towards the real progress
+        if (p > 100) p = 100;
+        root.style.setProperty("--p", p.toFixed(2));
+        if (p >= 99.5 && el > 900) return finish();               // short loads still show the name briefly
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    })();
+  </script>
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
   <link rel="preload" as="image" href="assets/images/tri-town-roofing.jpg" crossorigin>
   <link rel="preload" as="image" href="assets/images/realtor-platform.jpg?v=2" crossorigin>
@@ -246,7 +294,7 @@
   </div>
 </div>
 <script src="js/hero.js?v=5"></script>
-<script type="module" src="js/scene.js?v=60"></script>
+<script type="module" src="js/scene.js?v=61"></script>
 <script src="js/about.js?v=44"></script>
 <script src="js/more-works.js?v=48"></script>
 <script src="js/footer.js?v=6"></script>
