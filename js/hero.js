@@ -59,8 +59,12 @@
   /* Video: autoplay muted; freeze on the last frame */
   const video = document.getElementById('heroVideo');
   if (video) {
-    const p = video.play();
-    if (p && p.catch) p.catch(() => {});
+    const start = () => { try { video.currentTime = 0; } catch (e) {} const p = video.play(); if (p && p.catch) p.catch(() => {}); };
     video.addEventListener('ended', () => video.pause());
+    if (document.documentElement.classList.contains('is-loading')) {
+      // the loading screen is up: hold the video on its first frame and start it as the screen fades away
+      video.pause(); try { video.currentTime = 0; } catch (e) {}
+      window.addEventListener('loader-leave', start, { once: true });
+    } else start();
   }
 })();
