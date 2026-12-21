@@ -108,19 +108,25 @@
     target = t; colour();
   }
 
-  // The system cursor is only hidden while ours is actually on screen.
+  // The system cursor is hidden from the start (so it never flashes), and ours appears the
+  // moment the browser reports any pointer position: move, hover, press, scroll-wheel.
+  document.documentElement.classList.add("has-cursor");
   function show() {
     seen = true; cx = x; cy = y; points = [];
-    document.documentElement.classList.add("has-cursor");
     dot.classList.add("is-vis"); trail.classList.add("is-vis");
     dot.style.transform = `translate3d(${x}px,${y}px,0)`;
     colour();
   }
-  addEventListener("mousemove", (e) => {
+  function track(e) {
+    if (e.clientX == null || (e.clientX === 0 && e.clientY === 0 && !e.isTrusted)) return;
     x = e.clientX; y = e.clientY;
     if (!seen) show();
     state(e.target); kick();
-  }, { passive: true });
+  }
+  ["mousemove", "pointermove", "mouseover", "pointerover", "mouseenter", "pointerenter", "wheel"].forEach(n =>
+    addEventListener(n, track, { passive: true, capture: true }));
+  document.addEventListener("mouseenter", track, { passive: true });
+  addEventListener("mousedown", track, { passive: true, capture: true });
   addEventListener("mousedown", () => dot.classList.add("is-down"));
   addEventListener("mouseup", () => dot.classList.remove("is-down"));
   document.documentElement.addEventListener("mouseleave", () => { dot.classList.remove("is-vis"); trail.classList.remove("is-vis"); seen = false; forget(); });
