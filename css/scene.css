@@ -15,6 +15,7 @@ html { overscroll-behavior: none; }
   inset: 0;
   width: 100vw;
   height: 100vh;
+  height: 100dvh;
   display: block;
   z-index: 1;
 }
@@ -385,3 +386,15 @@ body.is-light .nav {
 .hero__media.gl-banner .hero__light::after { mix-blend-mode: normal; }
 .hero__media.gl-banner .hero__light { background: radial-gradient(circle 420px at var(--lx) var(--ly), rgba(255,244,222,.16) 0%, rgba(255,214,150,.07) 38%, rgba(255,200,120,0) 72%); }
 .hero__media.gl-banner .hero__light::after { background: radial-gradient(circle 260px at var(--lx) var(--ly), rgba(255,236,200,.08), rgba(255,236,200,0) 70%); }
+
+/* ═══ Phones: "Selected Works" title at the top, like About Me and More Works ═══ */
+.hud--works .sw-title { display: none; }
+@media (max-width: 600px) {
+  .hud--works .sw-title {
+    display: block; position: fixed; left: 50%; top: calc(clamp(16px, 3vh, 28px) + 78px);
+    transform: translateX(-50%); text-align: center; white-space: nowrap; pointer-events: none;
+  }
+  .sw-title__label { font-family: "Geist", system-ui, sans-serif; font-size: 10px; font-weight: 400; letter-spacing: .24em; text-transform: uppercase; opacity: .55; }
+  .sw-title__text { margin-top: 4px; text-transform: none; font-family: "Geist", system-ui, sans-serif; font-size: var(--title-size); font-weight: 700; letter-spacing: -.03em; line-height: 1; }
+  .hud--works .hud-works__heading::before { display: none; }   /* the label moved up to the new title */
+}
