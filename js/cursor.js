@@ -11,8 +11,8 @@
     html.has-cursor video[controls], html.has-cursor video[controls] *, html.has-cursor iframe,
     html.has-cursor input, html.has-cursor textarea, html.has-cursor select { cursor: auto !important; }
     .cur, .cur-trail { position: fixed; left: 0; top: 0; pointer-events: none; opacity: 0; transition: opacity .25s ease; }
-    .cur { z-index: 9999; will-change: transform; }
-    .cur-trail { z-index: 9998; width: 100vw; height: 100vh; }
+    .cur { z-index: 100001; will-change: transform; }
+    .cur-trail { z-index: 100000; width: 100vw; height: 100vh; }
     .cur.is-vis, .cur-trail.is-vis { opacity: 1; }
     .cur i { display: block; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: #f34213;
       transition: transform .3s cubic-bezier(.16,1,.3,1), background-color .25s; }
@@ -20,6 +20,8 @@
     .cur.is-link i { transform: scale(2.4); background: rgba(243,66,19,.55); }
     .cur.is-link.on-orange i { background: rgba(255,255,255,.65); }
     .cur.is-down i { transform: scale(.7); }
+    body.mwv-open .cur i { background: #fff; }
+    body.mwv-open .cur.is-link i { background: rgba(255,255,255,.55); }
     .cur.is-link.is-down i { transform: scale(1.8); }
     .cur.is-hidden, .cur-trail.is-hidden { opacity: 0 !important; }
     /* tablet and phone widths: no custom cursor at all */
@@ -44,7 +46,7 @@
   }
   addEventListener("resize", size); size();
 
-  const LINK = "a[href], button, [role='button'], [role='link'], [role='menuitem'], summary, .dot, label[for]";
+  const LINK = "a[href], button, [role='button'], [role='link'], [role='menuitem'], summary, .dot, label[for], canvas.mw-clickable, .mwv-slide[role='button']";
   const NATIVE = "video[controls], iframe, input, textarea, select";
   const LIFE = 260, WIDTH = 9;           // trail: how long a point lasts (ms), thickest part (px)
   const banner = document.getElementById("hero");

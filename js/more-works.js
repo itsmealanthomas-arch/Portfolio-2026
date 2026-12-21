@@ -449,6 +449,7 @@ let mwActive = false;
 /* Hover tilt: the focused design leans toward the cursor (smoothed pseudo-3D, drawn as perspective strips) */
 const TILT_MAX = 9 * Math.PI / 180;   // max lean, radians
 const TILT_PERSP = 1100;              // perspective distance, px
+let focusHit = null;   // screen rectangle of the focused work (for click-to-open)
 let mouseX = -9999, mouseY = -9999, tiltX = 0, tiltY = 0, tiltOn = 0;
 window.addEventListener('mousemove', (e) => {
   const r = cv.getBoundingClientRect();
@@ -507,7 +508,8 @@ function render(now) {
   /* ── dt: capped to prevent jumps after tab inactivity ── */
   const dt = Math.min((now - lastT) * 0.001, DT_CAP);
   lastT = now;
-  if (!mwActive) return;   // gallery is far off screen: draw nothing (keeps the banner's 3D scene smooth)
+  if (!mwActive) { focusHit = null; return; }   // gallery is far off screen: draw nothing (keeps the banner's 3D scene smooth)
+  focusHit = null;
 
   /* ── Touch fling: exponential decay each frame ────────── */
   if (Math.abs(flingV) > 0.5) {
@@ -630,6 +632,7 @@ function render(now) {
         const kk = 1 - Math.exp(-dt * 9);
         tiltY += (wantY - tiltY) * kk; tiltX += (wantX - tiltX) * kk; tiltOn += (hover - tiltOn) * kk;
 
+        if (d.i === currentIdx) focusHit = { i: d.i, fw, x: sx - fwid * 0.5, y: sy - fh * 0.5, w: fwid, h: fh };
         const a = alpha * (fw > 0.999 ? 1 : fw);
         if (d.i === currentIdx && (tiltOn > 0.01 || Math.abs(tiltX) + Math.abs(tiltY) > 0.002) && imgs[d.i]) {
           drawTilted(imgs[d.i], sx, sy, fwid, fh, tiltY, tiltX, a);
@@ -667,6 +670,133 @@ function render(now) {
 }
 
 requestAnimationFrame(render);
+
+
+/* ══════════════════════════════════════════════════════════
+   SLIDER VIEWER — click the focused work to open it full screen.
+   Three works are shown: the current one large in the middle, its neighbours smaller on each side
+   (click one, or use the glass ← → buttons / arrow keys / swipe, to move). × or Esc closes and returns
+   to the scroll gallery, parked on the work that was last viewed.
+   ══════════════════════════════════════════════════════════ */
+(function () {
+  const optSrc = (w) => w.src.replace('more-works/', 'more-works-opt/').replace(/\.png$/i, '.jpg');
+  const ARROW = (d) => '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="' + d + '" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const root = document.createElement('div');
+  root.id = 'mw-viewer'; root.hidden = true;
+  root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('aria-label', 'More Works viewer');
+  root.innerHTML =
+    '<div class="mwv-stage"></div>' +
+    '<button type="button" class="mwv-btn mwv-prev" aria-label="Previous work">' + ARROW('M15 5l-7 7 7 7') + '</button>' +
+    '<button type="button" class="mwv-btn mwv-next" aria-label="Next work">' + ARROW('M9 5l7 7-7 7') + '</button>' +
+    '<button type="button" class="mwv-btn mwv-close" aria-label="Close viewer">' + ARROW('M6 6l12 12M18 6L6 18') + '</button>' +
+    '<div class="mwv-cap"><span class="mwv-num"></span><span class="mwv-meta"><span class="mwv-cat"></span><span class="mwv-title"></span></span></div>';
+  document.body.appendChild(root);
+  const stage = root.querySelector('.mwv-stage'), numEl = root.querySelector('.mwv-num'),
+        catEl = root.querySelector('.mwv-cat'), titleEl = root.querySelector('.mwv-title'),
+        closeBtn = root.querySelector('.mwv-close');
+  const slides = new Map();                      // work index -> slide element (only the ones near the current one)
+  let cur = 0, startIdx = 0, isOpen = false, lastFocus = null, token = 0;
+
+  const diff = (i) => { let d = ((i - cur) % N + N) % N; if (d > N / 2) d -= N; return d; };   // signed distance from the current work
+  function makeSlide(i) {
+    const el = document.createElement('div'); el.className = 'mwv-slide';
+    const im = new Image(); im.alt = WORKS[i].name; im.draggable = false; im.src = optSrc(WORKS[i]);
+    el.appendChild(im);
+    el.addEventListener('click', (e) => { const d = diff(i); if (d !== 0) { e.stopPropagation(); show(cur + d); } });
+    el.style.transition = 'none'; stage.appendChild(el); slides.set(i, el);
+    return el;
+  }
+  function layout() {
+    const fresh = [];
+    for (let k = -2; k <= 2; k++) { const i = (cur + k + N) % N; if (!slides.has(i)) fresh.push(makeSlide(i)); }
+    slides.forEach((el, i) => {
+      const d = diff(i), a = Math.abs(d);
+      if (a > 2) { el.remove(); slides.delete(i); return; }
+      el.style.transform = 'translateX(calc(-50% + ' + d + ' * var(--mwv-step))) scale(' + (d === 0 ? 1 : 0.62) + ')';
+      el.style.opacity = d === 0 ? '1' : a === 1 ? '0.5' : '0';
+      el.style.zIndex = String(3 - a);
+      el.style.pointerEvents = a <= 1 ? 'auto' : 'none';
+      el.setAttribute('aria-hidden', a > 1 ? 'true' : 'false');
+      if (d !== 0 && a === 1) { el.setAttribute('role', 'button'); el.setAttribute('aria-label', 'Show ' + WORKS[i].name); }
+      else { el.removeAttribute('role'); el.removeAttribute('aria-label'); }
+    });
+    void stage.offsetWidth;                      // new slides start in place, then animate from the next change on
+    fresh.forEach((el) => { el.style.transition = ''; });
+  }
+  // phones: the ← → buttons sit right under the current image, so work out where that image ends
+  function placeControls() {
+    const s = slides.get(cur), im = s && s.firstChild;
+    if (!im) return;
+    const go = () => {
+      const nw = im.naturalWidth, nh = im.naturalHeight; if (!nw) return;
+      const bw = s.offsetWidth, bh = s.offsetHeight, h = Math.min(bh, bw * nh / nw, nh);
+      root.style.setProperty('--mwv-b', (s.offsetTop + (bh + h) / 2) + 'px');
+    };
+    if (im.complete && im.naturalWidth) go(); else im.addEventListener('load', go, { once: true });
+  }
+  window.addEventListener('resize', () => { if (isOpen) placeControls(); });
+  function show(i) {
+    cur = (i + N) % N; const t = ++token, w = WORKS[cur];
+    numEl.textContent = String(cur + 1).padStart(2, '0') + ' / ' + N;
+    catEl.textContent = w.cat; titleEl.textContent = w.name;
+    layout(); placeControls();
+    const full = new Image();                    // the centre work swaps its light copy for the full-resolution original
+    full.onload = () => { if (t !== token) return; const s = slides.get(cur); if (s && s.firstChild) s.firstChild.src = full.src; };
+    full.src = w.src;
+  }
+  function open(i) {
+    if (isOpen) return;
+    isOpen = true; startIdx = i; lastFocus = document.activeElement;
+    root.hidden = false; document.body.classList.add('mwv-open'); show(i);
+    requestAnimationFrame(() => root.classList.add('open'));
+    if (window.__lenis && window.__lenis.stop) window.__lenis.stop();
+    closeBtn.focus({ preventScroll: true });
+  }
+  function close() {
+    if (!isOpen) return;
+    isOpen = false; root.classList.remove('open'); document.body.classList.remove('mwv-open');
+    setTimeout(() => { if (!isOpen) { root.hidden = true; stage.textContent = ''; slides.clear(); } }, 280);
+    if (window.__lenis && window.__lenis.start) window.__lenis.start();
+    if (cur !== startIdx) {                      // park the gallery on the work that was last viewed
+      const wrap = document.getElementById('mw-scroll-wrapper');
+      const y = wrap.getBoundingClientRect().top + window.scrollY + ((objects[cur].z - Z_MIN) / (Z_MAX - Z_MIN)) * MW_SCROLL_PX;
+      if (window.__lenis && window.__lenis.scrollTo) window.__lenis.scrollTo(y, { immediate: true, force: true }); else window.scrollTo(0, y);
+      window.dispatchEvent(new Event('nav-jump'));
+    }
+    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+  }
+  root.querySelector('.mwv-prev').addEventListener('click', () => show(cur - 1));
+  root.querySelector('.mwv-next').addEventListener('click', () => show(cur + 1));
+  closeBtn.addEventListener('click', close);
+  root.addEventListener('click', (e) => { if (e.target === root || e.target === stage) close(); });
+  document.addEventListener('keydown', (e) => {
+    if (!isOpen) return;
+    if (e.key === 'Escape') close();
+    else if (e.key === 'ArrowLeft') show(cur - 1);
+    else if (e.key === 'ArrowRight') show(cur + 1);
+  });
+  let sx = null;                                 // swipe on touch screens
+  root.addEventListener('touchstart', (e) => { sx = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+  root.addEventListener('touchend', (e) => {
+    if (sx === null) return;
+    const dx = e.changedTouches[0].clientX - sx; sx = null;
+    if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+
+  // click the focused work (the one sharp, centred design) to open the viewer
+  const inSection = (t) => t && t.closest && t.closest('#more-works-section');
+  function hit(e) {
+    if (!focusHit || focusHit.fw < 0.6 || !imgs[focusHit.i]) return false;
+    const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    return x >= focusHit.x && x <= focusHit.x + focusHit.w && y >= focusHit.y && y <= focusHit.y + focusHit.h;
+  }
+  document.addEventListener('click', (e) => {
+    if (isOpen || !inSection(e.target) || e.target.closest('button, a')) return;
+    if (hit(e)) open(focusHit.i);
+  });
+  // the site's custom cursor grows over anything clickable: tell it when the pointer is over the focused work
+  window.addEventListener('mousemove', (e) => { cv.classList.toggle('mw-clickable', !isOpen && inSection(e.target) && hit(e)); }, { passive: true });
+})();
 
 /* ══════════════════════════════════════════════════════════
    DIAGNOSTIC — log any failed images after 8 seconds

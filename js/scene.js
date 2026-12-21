@@ -425,7 +425,7 @@ function hoverTick() {
   requestAnimationFrame(hoverTick);
 }
 requestAnimationFrame(hoverTick);window.addEventListener("click", (e) => {
-  if (e.target.closest && e.target.closest("a, button, .nav")) return;
+  if (e.target.closest && e.target.closest("a, button, .nav, .after, #mw-viewer")) return;   // not for taps on About / More Works / the viewer
   if (overCard(e) && CASE_PAGES[activeIdx]) { const to = CASE_PAGES[activeIdx]; window.sfxClick && window.sfxClick(); sessionStorage.setItem("swReturn", String(window.scrollY)); setTimeout(() => { window.location.href = to; }, 170); }
 });
 /* text scramble, used for the HUD */

@@ -909,3 +909,59 @@ body.about-visible .progress-dots {
 @media (max-width: 600px) {
   body #about-section { padding-top: 116px !important; padding-bottom: 88px !important; }
 }
+
+/* ═══ More Works: full-screen slider viewer (opens when the focused work is clicked) ═══ */
+#mw-viewer {
+  --mwv-w: min(34vw, 480px);
+  --mwv-step: calc(var(--mwv-w) * .78 + 14px);          /* centre-to-side distance: the neighbours sit close to the current work */
+  --mwv-edge: calc(var(--mwv-step) + var(--mwv-w) * .31 + 14px);   /* where the arrows sit, just outside the neighbours */
+  position: fixed; inset: 0; z-index: 99990; display: flex; align-items: center; justify-content: center;
+  background: rgba(14, 11, 9, .88); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+  opacity: 0; transition: opacity .28s ease; touch-action: pan-y pinch-zoom; overscroll-behavior: contain;
+  font-family: "Geist", system-ui, sans-serif; color: #fff; overflow: hidden;
+}
+#mw-viewer[hidden] { display: none; }
+#mw-viewer.open { opacity: 1; }
+.mwv-stage { position: absolute; inset: 0; }
+.mwv-slide {
+  position: absolute; left: 50%; top: 84px; bottom: 112px; width: var(--mwv-w);
+  display: flex; align-items: center; justify-content: center; will-change: transform, opacity;
+  transition: transform .55s cubic-bezier(.2, .8, .2, 1), opacity .45s ease;
+}
+.mwv-slide > img {
+  max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; display: block;
+  border-radius: 6px; box-shadow: 0 30px 90px rgba(0, 0, 0, .5); user-select: none; -webkit-user-drag: none;
+}
+.mwv-slide[role="button"] { cursor: pointer; }
+.mwv-btn {
+  position: absolute; z-index: 5; width: 56px; height: 56px; border-radius: 50%; padding: 0; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; color: #fff;
+  background: linear-gradient(145deg, rgba(255, 255, 255, .24), rgba(255, 255, 255, .08));
+  border: 1px solid rgba(255, 255, 255, .38);
+  -webkit-backdrop-filter: blur(14px) saturate(1.5); backdrop-filter: blur(14px) saturate(1.5);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), 0 10px 28px rgba(0, 0, 0, .32);
+  transition: transform .25s ease, background .25s ease, border-color .25s ease;
+}
+.mwv-btn:hover, .mwv-btn:focus-visible { transform: scale(1.08); background: linear-gradient(145deg, rgba(255, 255, 255, .36), rgba(255, 255, 255, .14)); border-color: rgba(255, 255, 255, .6); outline: none; }
+.mwv-btn:active { transform: scale(.96); }
+.mwv-prev { left: max(12px, calc(50% - var(--mwv-edge) - 56px)); top: 50%; margin-top: -28px; }
+.mwv-next { left: min(calc(100% - 68px), calc(50% + var(--mwv-edge))); top: 50%; margin-top: -28px; }
+.mwv-close { right: 24px; top: 20px; width: 48px; height: 48px; }
+.mwv-cap { position: absolute; left: 0; right: 0; bottom: 30px; z-index: 4; display: flex; align-items: center; justify-content: center; gap: 14px; text-align: left; pointer-events: none; }
+.mwv-num { font-size: 13px; letter-spacing: .16em; opacity: .7; font-variant-numeric: tabular-nums; }
+.mwv-meta { display: flex; flex-direction: column; gap: 3px; }
+.mwv-cat { font-size: 10px; letter-spacing: .24em; text-transform: uppercase; opacity: .6; }
+.mwv-title { font-size: 17px; font-weight: 600; letter-spacing: -.01em; }
+@media (max-width: 1024px) { #mw-viewer { --mwv-w: 52vw; } }
+@media (max-width: 600px) {
+  #mw-viewer { --mwv-w: 70vw; --mwv-step: 60vw; --mwv-b: 66vh; }
+  .mwv-slide { top: 76px; bottom: 170px; }
+  .mwv-btn { width: 46px; height: 46px; }
+  /* the ← → buttons sit right at the bottom: image, then the count and title; the ← → buttons sit at the bottom of the screen */
+  .mwv-prev { left: 50%; top: auto; bottom: 26px; margin: 0 0 0 -56px; }
+  .mwv-next { left: auto; right: auto; left: 50%; top: auto; bottom: 26px; margin: 0 0 0 10px; }
+  .mwv-close { right: 14px; top: 14px; width: 42px; height: 42px; }
+  .mwv-cap { top: calc(var(--mwv-b) + 18px); bottom: auto; padding: 0 24px; }
+  .mwv-title { font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) { #mw-viewer, .mwv-slide, .mwv-btn { transition: none; } }
